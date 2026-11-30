@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>动势馆</title>
-<meta name="description" content="可玩的前端设计博物馆。每件展品都在台上，点、拖、悬停才会发生。">
+<meta name="description" content="可玩的前端设计博物馆。从套装进入一套完整的语言，也可以按品类把组件和动效分开来找。">
 <meta name="theme-color" content="#100e0c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/museum.css">
 </head>
 <body>
-<a class="skip" href="#grid">跳到展品</a>
+<a class="skip" href="#library">跳到馆藏</a>
 <div class="wrap">
   <header class="mast">
     <p class="ghost" aria-hidden="true">势</p>
     <div class="mast-top">
       <p class="eyebrow"><span>Dongshi</span><i></i><span>可玩的设计博物馆</span></p>
-      <p class="countline">正在展出 <b id="showing">44</b></p>
+      <p class="countline"><span id="count-label">套装</span> <b id="showing">4</b></p>
     </div>
     <div class="mast-main">
       <div class="titleblock">
@@ -30,7 +30,7 @@
         </span>
       </div>
       <div class="manifesto">
-        <p class="lede">展品不是图片。每张卡片中央是一个能动手的现场：点、拖、悬停、输入、滚动。动效发生在手上，不贴在旁边。馆藏由旧到新，一件件加上来。</p>
+        <p class="lede">展品不是图片。每张卡片中央是一个能动手的现场：点、拖、悬停、输入、滚动。先进入一套完整的语言，也可以按品类把组件和动效分开来找。每一次入馆，记在更新里。</p>
         <ol class="principles">
           <li><span>01</span>弹簧要过冲，松手还记得速度。</li>
           <li><span>02</span>字、光、材质、转场，各自成一件。</li>
@@ -42,33 +42,119 @@
     <p class="calm-note">系统要求减少动效。循环会停住，弹簧直接到位，展品仍可操作。</p>
   </header>
 
-  <section class="annals" id="annals" aria-labelledby="annals-title">
-    <div class="annals-top">
-      <div>
-        <p class="eyebrow"><span>Annals</span><i></i><span>由旧到新</span></p>
-        <h2 id="annals-title">馆藏沿革</h2>
-      </div>
-      <p class="annals-live" id="annals-live">开馆于 2026 年 11 月 30 日，由旧到新一件件加上来。</p>
-    </div>
-    <ol class="annals-rail" id="annals-rail"></ol>
-  </section>
-
-  <nav class="filters" role="radiogroup" aria-label="展区">
-    <button type="button" role="radio" data-filter="all" aria-checked="true">全部 <span class="n">44</span></button>
-    <button type="button" role="radio" data-filter="motion" aria-checked="false">动效 <span class="n"></span></button>
-    <button type="button" role="radio" data-filter="micro" aria-checked="false">微交互 <span class="n"></span></button>
-    <button type="button" role="radio" data-filter="button" aria-checked="false">按钮与反馈 <span class="n"></span></button>
-    <button type="button" role="radio" data-filter="type" aria-checked="false">排版动效 <span class="n"></span></button>
-    <button type="button" role="radio" data-filter="transition" aria-checked="false">转场 <span class="n"></span></button>
-    <button type="button" role="radio" data-filter="cursor" aria-checked="false">光标 <span class="n"></span></button>
-    <button type="button" role="radio" data-filter="material" aria-checked="false">光影与材质 <span class="n"></span></button>
-    <button type="button" role="radio" data-filter="layout" aria-checked="false">布局 <span class="n"></span></button>
-    <button type="button" role="radio" data-filter="usable" aria-checked="false">可取用 <span class="n"></span></button>
+  <nav class="indexnav" id="indexnav" aria-label="馆藏索引">
+    <a href="#kits" data-view="kits" aria-current="page">套装</a>
+    <a href="#kinds" data-view="kinds">品类</a>
+    <a href="#updates" data-view="updates">更新</a>
   </nav>
 
-  <main>
+  <div class="library" id="library">
+    <section class="view" id="view-kits" data-panel="kits" aria-labelledby="kits-title">
+      <header class="view-head">
+        <p class="eyebrow"><span>Kits</span><i></i><span>默认入口</span></p>
+        <h2 id="kits-title">套装</h2>
+        <p>一套是一种完整的视觉与交互语言。点进去，作者、许可和短说明在上，这一套的构件都在下面，仍可一起动手。</p>
+      </header>
+      <div class="kit-board">
+        <a class="kit kit-aura" href="#kit/aura">
+          <span class="kit-idx" aria-hidden="true">01</span>
+          <p class="eyebrow"><span>受邀</span><i></i><span>MIT</span></p>
+          <h3>Aura Clash UI</h3>
+          <p class="kit-by">Justin Finkelman</p>
+          <p class="kit-lead">十二件同一套语言：爆气、对波、斩击、闪步。平时是按钮和滑杆，动手才爆开。</p>
+          <p class="kit-foot"><b data-kit-count="aura">12</b> 件构件<span>进入这一套</span></p>
+          <p class="kit-disclaimer">不是 Aura Clash、X 或 Vercel 的官方站点</p>
+        </a>
+        <a class="kit kit-sakuga" href="#kit/sakuga">
+          <span class="kit-idx" aria-hidden="true">02</span>
+          <p class="eyebrow"><span>受邀</span><i></i><span>MIT</span></p>
+          <h3>Sakuga VFX</h3>
+          <p class="kit-by">Justin Finkelman</p>
+          <p class="kit-lead">十一件控件。平时很普通；动手时弹簧压扁、过冲，并画出烟、冲击、飞溅和拟声字。</p>
+          <p class="kit-foot"><b data-kit-count="sakuga">11</b> 件构件<span>进入这一套</span></p>
+          <p class="kit-disclaimer">不是 Sakuga、X 或 Vercel 的官方站点</p>
+        </a>
+        <a class="kit kit-house" href="#kit/house-ui">
+          <span class="kit-idx" aria-hidden="true">03</span>
+          <p class="eyebrow"><span>本馆</span><i></i><span>可取用</span></p>
+          <h3>本馆控件</h3>
+          <p class="kit-by">动势馆</p>
+          <p class="kit-lead">分段、计数、抄下、送出、日夜，以及迎上来、逐字、下一室、换位、液态、追随、按住确认、焦点环、速度。</p>
+          <p class="kit-foot"><b data-kit-count="house-ui">14</b> 件构件<span>进入这一套</span></p>
+        </a>
+        <a class="kit kit-study" href="#kit/house-study">
+          <span class="kit-idx" aria-hidden="true">04</span>
+          <p class="eyebrow"><span>本馆</span><i></i><span>研究</span></p>
+          <h3>本馆研究</h3>
+          <p class="kit-by">动势馆</p>
+          <p class="kit-lead">还不是一套控件。薄膜、墨迹、展柜光、珠串、近与远、丝线、挂幅——光、墨、布和字。</p>
+          <p class="kit-foot"><b data-kit-count="house-study">7</b> 件现场<span>进入这一套</span></p>
+        </a>
+      </div>
+    </section>
+
+    <section class="view" id="view-kinds" data-panel="kinds" hidden aria-labelledby="kinds-title">
+      <header class="view-head">
+        <p class="eyebrow"><span>Kinds</span><i></i><span>跨套装</span></p>
+        <h2 id="kinds-title">品类</h2>
+        <p>组件和动效分开找。一件可以两边都在。其余门类列在下面，以后还会加，不收成一条横滑的芯片。</p>
+      </header>
+      <div class="kind-primary">
+        <a class="kind-hero" href="#kind/control" data-kind="control">
+          <p class="eyebrow"><span>01</span><i></i><span>拿去用</span></p>
+          <h3>组件</h3>
+          <p>按钮、开关、滑杆、输入、标签、勾选、分段、计数、抄下、送出、日夜。能放进项目里的控件。</p>
+          <p class="kind-n"><b data-kind-count="control">37</b> 件</p>
+        </a>
+        <a class="kind-hero" href="#kind/motion" data-kind="motion">
+          <p class="eyebrow"><span>02</span><i></i><span>运动本身</span></p>
+          <h3>动效</h3>
+          <p>薄膜、布、珠、丝、滚动、进度、蓄力。运动是题目，不只是控件上的装饰。</p>
+          <p class="kind-n"><b data-kind-count="motion">9</b> 件</p>
+        </a>
+      </div>
+      <div class="kind-more">
+        <div class="kind-more-top">
+          <p class="eyebrow"><span>其他品类</span><i></i><span>还会增加</span></p>
+          <p>这些门类已经在馆里。新的前端类别接在这一列的末尾，组件和动效仍分开，不并进一只抽屉。</p>
+        </div>
+        <div class="kind-wrap" id="kind-wrap" role="list"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-updates" data-panel="updates" hidden>
+      <section class="annals" id="annals" aria-labelledby="annals-title">
+        <div class="annals-top">
+          <div>
+            <p class="eyebrow"><span>Annals</span><i></i><span>由旧到新</span></p>
+            <h2 id="annals-title">馆藏沿革</h2>
+          </div>
+          <p class="annals-live" id="annals-live">开馆于 2026 年 11 月 30 日，由旧到新一件件加上来。</p>
+        </div>
+        <ol class="annals-rail" id="annals-rail"></ol>
+      </section>
+    </section>
+
+    <section class="suite" id="suite" hidden aria-labelledby="suite-title">
+      <a class="back" href="#kits">返回套装</a>
+      <p class="eyebrow" id="suite-kicker"></p>
+      <h2 id="suite-title" tabindex="-1"></h2>
+      <p class="suite-by" id="suite-by"></p>
+      <p class="suite-lead" id="suite-lead"></p>
+      <p class="links" id="suite-links"></p>
+      <div class="suite-tools" id="suite-tools"></div>
+      <p class="suite-note" id="suite-note" hidden></p>
+    </section>
+
+    <div class="kind-head" id="kind-head" hidden>
+      <h2 id="kind-title" tabindex="-1"></h2>
+      <p id="kind-lead"></p>
+      <div class="suite-tools" id="kind-tools"></div>
+    </div>
+
+    <main class="results" id="results">
     <div class="grid" id="grid">
-      <article class="card wide" id="ex-film" data-cats="material" data-added="2026-11-30" data-update="open">
+      <article class="card wide" id="ex-film" data-kit="house-study" data-kind="motion material" data-cats="material" data-added="2026-11-30" data-update="open">
         <header class="card-head">
 
           <p class="kicker"><span class="no">01</span><span class="cats"><span class="cat">光影与材质</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -82,7 +168,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-magnetic" data-cats="micro" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-magnetic" data-kit="house-ui" data-kind="control micro" data-cats="micro" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">02</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -97,7 +183,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-ink" data-cats="cursor" data-added="2026-11-30" data-update="open">
+      <article class="card" id="ex-ink" data-kit="house-study" data-kind="cursor" data-cats="cursor" data-added="2026-11-30" data-update="open">
         <header class="card-head">
 
           <p class="kicker"><span class="no">03</span><span class="cats"><span class="cat">光标</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -111,7 +197,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-type" data-cats="type" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-type" data-kit="house-ui" data-kind="control type" data-cats="type" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">04</span><span class="cats"><span class="cat">排版动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -126,7 +212,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-tilt" data-cats="material" data-added="2026-11-30" data-update="open">
+      <article class="card" id="ex-tilt" data-kit="house-study" data-kind="material" data-cats="material" data-added="2026-11-30" data-update="open">
         <header class="card-head">
 
           <p class="kicker"><span class="no">05</span><span class="cats"><span class="cat">光影与材质</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -140,7 +226,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-rooms" data-cats="transition" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-rooms" data-kit="house-ui" data-kind="control transition" data-cats="transition" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">06</span><span class="cats"><span class="cat">转场</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -155,7 +241,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-beads" data-cats="motion" data-added="2026-11-30" data-update="open">
+      <article class="card" id="ex-beads" data-kit="house-study" data-kind="motion" data-cats="motion" data-added="2026-11-30" data-update="open">
         <header class="card-head">
 
           <p class="kicker"><span class="no">07</span><span class="cats"><span class="cat">动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -169,7 +255,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card wide" id="ex-bento" data-cats="layout" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card wide" id="ex-bento" data-kit="house-ui" data-kind="control layout" data-cats="layout" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">08</span><span class="cats"><span class="cat">布局</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -184,7 +270,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card wide" id="ex-scroll" data-cats="type motion" data-added="2026-11-30" data-update="open">
+      <article class="card wide" id="ex-scroll" data-kit="house-study" data-kind="motion type" data-cats="type motion" data-added="2026-11-30" data-update="open">
         <header class="card-head">
 
           <p class="kicker"><span class="no">09</span><span class="cats"><span class="cat">排版动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -198,7 +284,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-liquid" data-cats="micro" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-liquid" data-kit="house-ui" data-kind="control micro" data-cats="micro" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">10</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -213,7 +299,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-menu" data-cats="layout micro" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-menu" data-kit="house-ui" data-kind="control layout micro" data-cats="layout micro" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">11</span><span class="cats"><span class="cat">布局</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -228,7 +314,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-thread" data-cats="motion" data-added="2026-11-30" data-update="open">
+      <article class="card" id="ex-thread" data-kit="house-study" data-kind="motion" data-cats="motion" data-added="2026-11-30" data-update="open">
         <header class="card-head">
 
           <p class="kicker"><span class="no">12</span><span class="cats"><span class="cat">动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -242,7 +328,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-hold" data-cats="button" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-hold" data-kit="house-ui" data-kind="control" data-cats="button" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">13</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -257,7 +343,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-focus" data-cats="micro" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-focus" data-kit="house-ui" data-kind="control micro" data-cats="micro" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">14</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -272,7 +358,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-drag" data-cats="motion micro" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-drag" data-kit="house-ui" data-kind="control motion micro" data-cats="motion micro" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">15</span><span class="cats"><span class="cat">动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -287,7 +373,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card wide" id="ex-cloth" data-cats="material motion" data-added="2026-11-30" data-update="cloth">
+      <article class="card wide" id="ex-cloth" data-kit="house-study" data-kind="motion material" data-cats="material motion" data-added="2026-11-30" data-update="cloth">
         <header class="card-head">
 
           <p class="kicker"><span class="no">16</span><span class="cats"><span class="cat">光影与材质</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -312,7 +398,7 @@
         </p>
       </aside>
 
-      <article class="card" id="ex-button" data-cats="button" data-sk="button" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-button" data-kit="sakuga" data-kind="control" data-cats="button" data-sk="button" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">17</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -330,7 +416,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/button/button.js">button.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-toggle" data-cats="button" data-sk="toggle" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-toggle" data-kit="sakuga" data-kind="control" data-cats="button" data-sk="toggle" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">18</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -347,7 +433,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/toggle/toggle.js">toggle.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-slider" data-cats="micro" data-sk="slider" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-slider" data-kit="sakuga" data-kind="control micro" data-cats="micro" data-sk="slider" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">19</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -364,7 +450,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/slider/slider.js">slider.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-checkbox" data-cats="button" data-sk="checkbox" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-checkbox" data-kit="sakuga" data-kind="control" data-cats="button" data-sk="checkbox" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">20</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -381,7 +467,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/checkbox/checkbox.js">checkbox.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-radio" data-cats="button" data-sk="radio" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-radio" data-kit="sakuga" data-kind="control" data-cats="button" data-sk="radio" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">21</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -401,7 +487,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/radio/radio.js">radio.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-input" data-cats="micro" data-sk="input" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-input" data-kit="sakuga" data-kind="control micro" data-cats="micro" data-sk="input" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">22</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -418,7 +504,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/input/input.js">input.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-tabs" data-cats="layout" data-sk="tabs" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-tabs" data-kit="sakuga" data-kind="control layout" data-cats="layout" data-sk="tabs" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">23</span><span class="cats"><span class="cat">布局</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -439,7 +525,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/tabs/tabs.js">tabs.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
       </article>
 
-      <article class="card wide" id="ex-progress" data-cats="motion" data-sk="progress" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card wide" id="ex-progress" data-kit="sakuga" data-kind="control motion" data-cats="motion" data-sk="progress" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">24</span><span class="cats"><span class="cat">动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -456,7 +542,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/progress/progress.js">progress.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-rating" data-cats="micro" data-sk="rating" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-rating" data-kit="sakuga" data-kind="control micro" data-cats="micro" data-sk="rating" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">25</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -473,7 +559,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/rating/rating.js">rating.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-toast" data-cats="button" data-sk="toast" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-toast" data-kit="sakuga" data-kind="control" data-cats="button" data-sk="toast" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">26</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -493,7 +579,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/toast/toast.js">toast.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-tooltip" data-cats="micro" data-sk="tooltip" data-added="2026-11-30" data-update="open" data-usable="1">
+      <article class="card" id="ex-tooltip" data-kit="sakuga" data-kind="control micro" data-cats="micro" data-sk="tooltip" data-added="2026-11-30" data-update="open" data-usable="1">
         <header class="card-head">
 
           <p class="kicker"><span class="no">27</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
@@ -516,7 +602,7 @@
         <p>下面五件是本馆写的实用控件：分段、计数、抄下、送出、日夜。卡片上留着怎么用、谁写的、什么许可。现场仍是第一位，不是组件百科。</p>
       </aside>
 
-      <article class="card" id="ex-segment" data-cats="layout micro" data-usable="1" data-added="2026-11-30" data-update="use">
+      <article class="card" id="ex-segment" data-kit="house-ui" data-kind="control layout micro" data-cats="layout micro" data-usable="1" data-added="2026-11-30" data-update="use">
         <header class="card-head">
           <p class="kicker"><span class="no">28</span><span class="cats"><span class="cat">布局</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>分段</h2>
@@ -529,7 +615,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-digits" data-cats="type micro" data-usable="1" data-added="2026-11-30" data-update="use">
+      <article class="card" id="ex-digits" data-kit="house-ui" data-kind="control type micro" data-cats="type micro" data-usable="1" data-added="2026-11-30" data-update="use">
         <header class="card-head">
           <p class="kicker"><span class="no">29</span><span class="cats"><span class="cat">排版动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>计数</h2>
@@ -542,7 +628,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-copy" data-cats="button" data-usable="1" data-added="2026-11-30" data-update="use">
+      <article class="card" id="ex-copy" data-kit="house-ui" data-kind="control" data-cats="button" data-usable="1" data-added="2026-11-30" data-update="use">
         <header class="card-head">
           <p class="kicker"><span class="no">30</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>抄下</h2>
@@ -555,7 +641,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-send" data-cats="button" data-usable="1" data-added="2026-11-30" data-update="use">
+      <article class="card" id="ex-send" data-kit="house-ui" data-kind="control" data-cats="button" data-usable="1" data-added="2026-11-30" data-update="use">
         <header class="card-head">
           <p class="kicker"><span class="no">31</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>送出</h2>
@@ -568,7 +654,7 @@
         <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
       </article>
 
-      <article class="card" id="ex-daynight" data-cats="button micro" data-usable="1" data-added="2026-11-30" data-update="use">
+      <article class="card" id="ex-daynight" data-kit="house-ui" data-kind="control micro" data-cats="button micro" data-usable="1" data-added="2026-11-30" data-update="use">
         <header class="card-head">
           <p class="kicker"><span class="no">32</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>日夜</h2>
@@ -593,7 +679,7 @@
         <div class="acts"><button type="button" id="aura-sound">打开音效</button></div>
       </aside>
 
-      <article class="card" id="ex-aura-button" data-cats="button" data-ac="button" data-added="2026-11-30" data-update="aura" data-usable="1">
+      <article class="card" id="ex-aura-button" data-kit="aura" data-kind="control" data-cats="button" data-ac="button" data-added="2026-11-30" data-update="aura" data-usable="1">
         <header class="card-head">
           <p class="kicker"><span class="no">33</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>一击</h2>
@@ -608,7 +694,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/button/button.js" target="_blank" rel="noopener">button/button.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-aura-slider" data-cats="micro motion" data-ac="slider" data-added="2026-11-30" data-update="aura" data-usable="1">
+      <article class="card" id="ex-aura-slider" data-kit="aura" data-kind="control motion micro" data-cats="micro motion" data-ac="slider" data-added="2026-11-30" data-update="aura" data-usable="1">
         <header class="card-head">
           <p class="kicker"><span class="no">34</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>对波</h2>
@@ -623,7 +709,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/slider/slider.js" target="_blank" rel="noopener">slider/slider.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
       </article>
 
-      <article class="card wide" id="ex-aura-meter" data-cats="motion" data-ac="meter" data-added="2026-11-30" data-update="aura" data-usable="1">
+      <article class="card wide" id="ex-aura-meter" data-kit="aura" data-kind="control motion" data-cats="motion" data-ac="meter" data-added="2026-11-30" data-update="aura" data-usable="1">
         <header class="card-head">
           <p class="kicker"><span class="no">35</span><span class="cats"><span class="cat">动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>蓄力</h2>
@@ -638,7 +724,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/meter/meter.js" target="_blank" rel="noopener">meter/meter.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-aura-checkbox" data-cats="button" data-ac="checkbox" data-added="2026-11-30" data-update="aura" data-usable="1">
+      <article class="card" id="ex-aura-checkbox" data-kit="aura" data-kind="control" data-cats="button" data-ac="checkbox" data-added="2026-11-30" data-update="aura" data-usable="1">
         <header class="card-head">
           <p class="kicker"><span class="no">36</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>格挡</h2>
@@ -653,7 +739,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/checkbox/checkbox.js" target="_blank" rel="noopener">checkbox/checkbox.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-aura-toggle" data-cats="button" data-ac="toggle" data-added="2026-11-30" data-update="aura" data-usable="1">
+      <article class="card" id="ex-aura-toggle" data-kit="aura" data-kind="control" data-cats="button" data-ac="toggle" data-added="2026-11-30" data-update="aura" data-usable="1">
         <header class="card-head">
           <p class="kicker"><span class="no">37</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>闪步</h2>
@@ -668,7 +754,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/toggle/toggle.js" target="_blank" rel="noopener">toggle/toggle.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-aura-tabs" data-cats="layout" data-ac="tabs" data-added="2026-11-30" data-update="aura" data-usable="1">
+      <article class="card" id="ex-aura-tabs" data-kit="aura" data-kind="control layout" data-cats="layout" data-ac="tabs" data-added="2026-11-30" data-update="aura" data-usable="1">
         <header class="card-head">
           <p class="kicker"><span class="no">38</span><span class="cats"><span class="cat">布局</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>斩签</h2>
@@ -683,7 +769,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/tabs/tabs.js" target="_blank" rel="noopener">tabs/tabs.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-aura-input" data-cats="micro" data-ac="input" data-added="2026-11-30" data-update="aura" data-usable="1">
+      <article class="card" id="ex-aura-input" data-kit="aura" data-kind="control micro" data-cats="micro" data-ac="input" data-added="2026-11-30" data-update="aura" data-usable="1">
         <header class="card-head">
           <p class="kicker"><span class="no">39</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>连招</h2>
@@ -698,7 +784,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/input/input.js" target="_blank" rel="noopener">input/input.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-aura-radio" data-cats="button" data-ac="radio" data-added="2026-11-30" data-update="aura" data-usable="1">
+      <article class="card" id="ex-aura-radio" data-kit="aura" data-kind="control" data-cats="button" data-ac="radio" data-added="2026-11-30" data-update="aura" data-usable="1">
         <header class="card-head">
           <p class="kicker"><span class="no">40</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>追踪</h2>
@@ -713,7 +799,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/radio/radio.js" target="_blank" rel="noopener">radio/radio.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-aura-hold" data-cats="button" data-ac="hold" data-added="2026-11-30" data-update="aura" data-usable="1">
+      <article class="card" id="ex-aura-hold" data-kit="aura" data-kind="control" data-cats="button" data-ac="hold" data-added="2026-11-30" data-update="aura" data-usable="1">
         <header class="card-head">
           <p class="kicker"><span class="no">41</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>印成</h2>
@@ -728,7 +814,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/hold/hold.js" target="_blank" rel="noopener">hold/hold.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-aura-toast" data-cats="button" data-ac="toast" data-added="2026-11-30" data-update="aura" data-usable="1">
+      <article class="card" id="ex-aura-toast" data-kit="aura" data-kind="control" data-cats="button" data-ac="toast" data-added="2026-11-30" data-update="aura" data-usable="1">
         <header class="card-head">
           <p class="kicker"><span class="no">42</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>切入</h2>
@@ -743,7 +829,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/toast/toast.js" target="_blank" rel="noopener">toast/toast.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
       </article>
 
-      <article class="card wide" id="ex-aura-dropzone" data-cats="micro" data-ac="dropzone" data-added="2026-11-30" data-update="aura" data-usable="1">
+      <article class="card wide" id="ex-aura-dropzone" data-kit="aura" data-kind="control micro" data-cats="micro" data-ac="dropzone" data-added="2026-11-30" data-update="aura" data-usable="1">
         <header class="card-head">
           <p class="kicker"><span class="no">43</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>锻入</h2>
@@ -758,7 +844,7 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/dropzone/dropzone.js" target="_blank" rel="noopener">dropzone/dropzone.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
       </article>
 
-      <article class="card" id="ex-aura-copy" data-cats="button" data-ac="copy" data-added="2026-11-30" data-update="aura" data-usable="1">
+      <article class="card" id="ex-aura-copy" data-kit="aura" data-kind="control" data-cats="button" data-ac="copy" data-added="2026-11-30" data-update="aura" data-usable="1">
         <header class="card-head">
           <p class="kicker"><span class="no">44</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
           <h2>劈抄</h2>
@@ -774,10 +860,11 @@
       </article>
     </div>
     <p class="empty" id="empty" hidden>这一室暂时没有展品。</p>
-  </main>
+    </main>
+  </div>
 
   <footer class="colophon">
-    <p>动势馆。入口是 <code>index.html</code>。在站点根目录运行 <code>python3 -m http.server</code>，用浏览器打开它。</p>
+    <p>动势馆。入口是 <code>index.html</code>，默认从套装进入；品类把组件和动效分开，更新是馆藏沿革。在站点根目录运行 <code>python3 -m http.server</code>，用浏览器打开它。</p>
     <p>本馆研究的现场写在 <code>js/exhibits.js</code> 与 <code>js/usable.js</code>。Sakuga VFX 十一件、Aura Clash UI 十二件，作者都是 Justin Finkelman，MIT 许可，文件原样放在 <code>vendor/sakuga-vfx/</code> 与 <code>vendor/aura-clash-ui/</code>，版权声明在各自目录的 LICENSE。这不是 Sakuga、Aura Clash、X 或 Vercel 的官方站点。</p>
     <p>效果画在页面上的一层画布里，会越过卡片。系统若开启「减少动态效果」，本馆研究的弹簧和循环会停住，操作还在。<a href="https://github.com/finktheartist/sakuga-vfx">sakuga-vfx</a> · <a href="https://github.com/finktheartist/aura-clash-ui">aura-clash-ui</a></p>
   </footer>

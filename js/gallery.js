@@ -1,4 +1,4 @@
-/* Gallery shell: filters, update history, Sakuga wiring, and mounting the studies. */
+/* Gallery shell: kits, kinds, update history, and mounting the studies. */
 (function () {
   const D = window.Dongshi;
   const COMMIT = "58e1fae697fde98957d4bdad21e9ae8184bed7bf";
@@ -12,6 +12,92 @@
     cursor: "光标",
     material: "光影与材质",
     layout: "布局",
+  };
+  const KIT_NAME = {
+    aura: "Aura Clash UI",
+    sakuga: "Sakuga VFX",
+    "house-ui": "本馆控件",
+    "house-study": "本馆研究",
+  };
+  const KITS = {
+    aura: {
+      kicker: "受邀套装 · 十二件",
+      name: "Aura Clash UI",
+      by: "Justin Finkelman · MIT",
+      lead: "同一套对波、斩击与爆气的语言。平时是按钮、滑杆、勾选；动手时会爆气、对波、闪步、斩击。音效默认关掉，可以在这里打开。版权与许可全文在 vendor/aura-clash-ui/LICENSE。",
+      note: "本馆按 MIT 许可原样陈列，效果没有改写。这不是 Aura Clash、X 或 Vercel 的官方站点。",
+      links: [
+        ["GitHub 源码", "https://github.com/finktheartist/aura-clash-ui"],
+        ["原馆现场", "https://aura-clash-ui.vercel.app/gallery/"],
+        ["@crtvTeknologist", "https://x.com/crtvTeknologist"],
+        ["许可全文", "vendor/aura-clash-ui/LICENSE"],
+      ],
+    },
+    sakuga: {
+      kicker: "受邀套装 · 十一件",
+      name: "Sakuga VFX",
+      by: "Justin Finkelman · MIT",
+      lead: "平时是普通界面；动手时用弹簧压扁、过冲，并在同一张画布上画出烟、冲击、飞溅、斩击和拟声字。版权与许可全文在 vendor/sakuga-vfx/LICENSE。",
+      note: "本馆按 MIT 许可原样陈列，组件文件没有改写。这不是 Sakuga、X 或 Vercel 的官方站点。",
+      links: [
+        ["GitHub 源码", "https://github.com/finktheartist/sakuga-vfx"],
+        ["原馆现场", "https://sakuga-vfx.vercel.app/gallery/"],
+        ["@crtvTeknologist", "https://x.com/crtvTeknologist"],
+        ["许可全文", "vendor/sakuga-vfx/LICENSE"],
+      ],
+    },
+    "house-ui": {
+      kicker: "本馆套装 · 可取用",
+      name: "本馆控件",
+      by: "动势馆 · 为本馆写的现场",
+      lead: "能放进项目里的控件：分段、计数、抄下、送出、日夜，以及迎上来、逐字、下一室、换位、液态、追随、按住确认、焦点环、速度。卡片上留着可以用在什么地方。",
+      note: "",
+      links: [],
+    },
+    "house-study": {
+      kicker: "本馆套装 · 研究",
+      name: "本馆研究",
+      by: "动势馆 · 为本馆写的现场",
+      lead: "探索性的现场，还不是一套控件：薄膜、墨迹、展柜光、珠串、近与远、丝线、挂幅。挂幅受 Jesper Landberg《Cloth Posters》启发，现场为本馆重写。",
+      note: "",
+      links: [],
+    },
+  };
+  /* 其他品类从这里长。新的一门加一条，并在展品上写 data-kind。 */
+  const OTHER_KINDS = [
+    { id: "type", label: "排版", gloss: "字怎样到来、滚动、翻面。" },
+    { id: "cursor", label: "光标", gloss: "指针经过时留下的痕迹。" },
+    { id: "layout", label: "布局", gloss: "格子、标签、分段怎样换位。" },
+    { id: "material", label: "光影与材质", gloss: "膜、光、布的表面。" },
+    { id: "transition", label: "转场", gloss: "从一室走到另一室。" },
+    { id: "micro", label: "微交互", gloss: "一小下，发生在控件附近。" },
+  ];
+  const KIND_LABEL = {
+    control: "组件",
+    motion: "动效",
+  };
+  OTHER_KINDS.forEach(function (k) { KIND_LABEL[k.id] = k.label; });
+  const KIND_LEAD = {
+    control: "跨套装的控件。卡片上写着它属于哪一套，现场仍可动手。",
+    motion: "跨套装的动效。运动本身是题目的那些件，也包括同时又是控件的。",
+    type: "跨套装的排版。字的入场、滚动和翻面。",
+    cursor: "跨套装的光标。",
+    layout: "跨套装的布局。格子、标签和分段。",
+    material: "跨套装的光影与材质。",
+    transition: "跨套装的转场。",
+    micro: "跨套装的微交互。若一件同时也是组件或动效，那边仍能找到它。",
+  };
+  const LEGACY_KIND = {
+    all: "",
+    usable: "control",
+    button: "control",
+    motion: "motion",
+    micro: "micro",
+    type: "type",
+    transition: "transition",
+    cursor: "cursor",
+    material: "material",
+    layout: "layout",
   };
   const UPDATES = [
     {
@@ -45,47 +131,298 @@
   ];
   const LATEST = UPDATES[UPDATES.length - 1].id;
 
-  const filters = document.querySelector(".filters");
+  const indexnav = document.getElementById("indexnav");
   const items = [...document.querySelectorAll("#grid > *")];
   const cards = [...document.querySelectorAll(".card")];
   const empty = document.getElementById("empty");
   const showing = document.getElementById("showing");
-  const buttons = [...filters.querySelectorAll("[data-filter]")];
+  const countLabel = document.getElementById("count-label");
   const rail = document.getElementById("annals-rail");
   const live = document.getElementById("annals-live");
-  let current = "all";
-  let era = null;
+  const results = document.getElementById("results");
+  const suite = document.getElementById("suite");
+  const suiteKicker = document.getElementById("suite-kicker");
+  const suiteTitle = document.getElementById("suite-title");
+  const suiteBy = document.getElementById("suite-by");
+  const suiteLead = document.getElementById("suite-lead");
+  const suiteLinks = document.getElementById("suite-links");
+  const suiteTools = document.getElementById("suite-tools");
+  const suiteNote = document.getElementById("suite-note");
+  const kindHead = document.getElementById("kind-head");
+  const kindTitle = document.getElementById("kind-title");
+  const kindLead = document.getElementById("kind-lead");
+  const kindTools = document.getElementById("kind-tools");
+  const kindWrap = document.getElementById("kind-wrap");
+  const viewKits = document.getElementById("view-kits");
+  const viewKinds = document.getElementById("view-kinds");
+  const viewUpdates = document.getElementById("view-updates");
+  const library = document.getElementById("library");
+  const soundBtn = document.getElementById("aura-sound");
+  const soundHome = soundBtn ? soundBtn.parentElement : null;
+  let route = { view: "kits", hash: "#kits" };
   let booted = false;
+  let annalsCustom = false;
+  let pendingScroll = "view";
 
   function catsOf(el) {
     return (el.dataset.cats || "").split(/\s+/).filter(Boolean);
   }
-  function matches(el) {
-    if (era && el.dataset.update && el.dataset.update !== era && !el.classList.contains("banner")) {
-      return false;
-    }
-    if (era && el.classList.contains("banner") && el.dataset.update !== era) return false;
-    if (current === "all") return true;
-    if (current === "usable") return el.dataset.usable === "1";
-    return catsOf(el).includes(current);
+  function kindsOf(el) {
+    return (el.dataset.kind || "").split(/\s+/).filter(Boolean);
   }
-  function updateCounts() {
-    for (const btn of buttons) {
-      const key = btn.dataset.filter;
-      const n = cards.filter(function (card) {
-        if (key === "all") return true;
-        if (key === "usable") return card.dataset.usable === "1";
-        return catsOf(card).includes(key);
-      }).length;
-      const slot = btn.querySelector(".n");
-      if (slot) slot.textContent = String(n);
+  function pieceCount(pred) {
+    return cards.filter(pred).length;
+  }
+  function parseRoute(hash) {
+    let raw = "";
+    try { raw = decodeURIComponent((hash || "").replace(/^#/, "")).trim(); }
+    catch (err) { raw = (hash || "").replace(/^#/, "").trim(); }
+    if (!raw || raw === "kits") return { view: "kits", hash: "#kits" };
+    if (raw.indexOf("kit/") === 0) {
+      const kit = raw.slice(4);
+      if (KITS[kit]) return { view: "suite", kit: kit, hash: "#kit/" + kit };
+      return { view: "kits", hash: "#kits" };
     }
+    if (raw === "kinds") return { view: "kinds", kind: "", hash: "#kinds" };
+    if (raw.indexOf("kind/") === 0) {
+      const kind = raw.slice(5);
+      return { view: "kinds", kind: kind, hash: "#kind/" + kind };
+    }
+    if (raw === "updates") return { view: "updates", era: "", hash: "#updates" };
+    if (raw.indexOf("updates/") === 0) {
+      const era = raw.slice(8);
+      if (UPDATES.some(function (u) { return u.id === era; })) return { view: "updates", era: era, hash: "#updates/" + era };
+      return { view: "updates", era: "", hash: "#updates" };
+    }
+    const parts = raw.split(",").filter(Boolean);
+    let legacyKind = null;
+    let era = "";
+    let saw = false;
+    for (const part of parts) {
+      if (part.indexOf("u-") === 0) {
+        const id = part.slice(2);
+        if (UPDATES.some(function (u) { return u.id === id; })) era = id;
+        saw = true;
+      } else if (Object.prototype.hasOwnProperty.call(LEGACY_KIND, part)) {
+        legacyKind = LEGACY_KIND[part];
+        saw = true;
+      }
+    }
+    if (!saw) return { view: "kits", hash: "#kits" };
+    if (legacyKind) return { view: "kinds", kind: legacyKind, hash: "#kind/" + legacyKind };
+    if (era) return { view: "updates", era: era, hash: "#updates/" + era };
+    return { view: "kits", hash: "#kits" };
+  }
+  function matches(el) {
+    if (route.view === "suite") return el.classList.contains("card") && el.dataset.kit === route.kit;
+    if (route.view === "kinds") {
+      if (!route.kind) return false;
+      return el.classList.contains("card") && kindsOf(el).includes(route.kind);
+    }
+    if (route.view === "updates") {
+      if (el.classList.contains("banner")) return !route.era || el.dataset.update === route.era;
+      if (!el.classList.contains("card")) return false;
+      return !route.era || el.dataset.update === route.era;
+    }
+    return false;
+  }
+  function placeSound(node) {
+    if (!soundBtn || !node || soundBtn.parentElement === node) return;
+    node.append(soundBtn);
+  }
+  function showSound() {
+    const auraOn = cards.some(function (card) { return !card.hidden && card.dataset.ac; });
+    const banner = soundHome && soundHome.closest(".banner");
+    if (route.view === "suite" && route.kit === "aura") placeSound(suiteTools);
+    else if (route.view === "updates" && banner && !banner.hidden) placeSound(soundHome);
+    else if (auraOn && route.view === "kinds") placeSound(kindTools);
+    else if (soundHome) placeSound(soundHome);
+  }
+  function fillEyebrow(node, text) {
+    node.replaceChildren();
+    text.split(" · ").forEach(function (part, i) {
+      if (i) node.append(document.createElement("i"));
+      const span = document.createElement("span");
+      span.textContent = part;
+      node.append(span);
+    });
+  }
+  function paintSuite() {
+    const kit = KITS[route.kit];
+    if (!kit) return;
+    fillEyebrow(suiteKicker, kit.kicker);
+    suiteTitle.textContent = kit.name;
+    suiteBy.textContent = kit.by;
+    suiteLead.textContent = kit.lead;
+    suiteLinks.replaceChildren();
+    kit.links.forEach(function (pair) {
+      const a = document.createElement("a");
+      a.href = pair[1];
+      a.textContent = pair[0];
+      if (/^https?:/.test(pair[1])) {
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
+      suiteLinks.append(a);
+    });
+    suiteNote.hidden = !kit.note;
+    suiteNote.textContent = kit.note || "";
+  }
+  function renderKindWrap() {
+    if (!kindWrap) return;
+    const known = new Set(OTHER_KINDS.map(function (k) { return k.id; }));
+    const extras = [];
+    const seen = new Set();
+    cards.forEach(function (card) {
+      kindsOf(card).forEach(function (id) {
+        if (id === "control" || id === "motion" || known.has(id) || seen.has(id)) return;
+        seen.add(id);
+        extras.push({ id: id, label: id, gloss: "新加入的品类。" });
+        KIND_LABEL[id] = id;
+      });
+    });
+    kindWrap.replaceChildren();
+    OTHER_KINDS.concat(extras).forEach(function (k) {
+      const a = document.createElement("a");
+      a.className = "kind-item";
+      a.href = "#kind/" + k.id;
+      a.dataset.kind = k.id;
+      a.setAttribute("role", "listitem");
+      const n = pieceCount(function (card) { return kindsOf(card).includes(k.id); });
+      const kicker = document.createElement("span");
+      kicker.className = "kind-item-k";
+      kicker.textContent = "其他";
+      const title = document.createElement("strong");
+      title.textContent = k.label;
+      const gloss = document.createElement("span");
+      gloss.className = "kind-item-g";
+      gloss.textContent = k.gloss;
+      const count = document.createElement("em");
+      count.textContent = n + " 件";
+      a.append(kicker, title, gloss, count);
+      kindWrap.append(a);
+    });
+    const slot = document.createElement("div");
+    slot.className = "kind-slot";
+    slot.setAttribute("role", "listitem");
+    const sk = document.createElement("span");
+    sk.className = "kind-item-k";
+    sk.textContent = "此后可续";
+    const st = document.createElement("strong");
+    st.textContent = "下一类";
+    const sg = document.createElement("span");
+    sg.className = "kind-item-g";
+    sg.textContent = "新的前端门类接在这里。不另起一条横滑。";
+    slot.append(sk, st, sg);
+    kindWrap.append(slot);
+  }
+  function syncCounts() {
+    document.querySelectorAll("[data-kit-count]").forEach(function (el) {
+      const id = el.dataset.kitCount;
+      el.textContent = String(pieceCount(function (card) { return card.dataset.kit === id; }));
+    });
+    document.querySelectorAll("[data-kind-count]").forEach(function (el) {
+      const id = el.dataset.kindCount;
+      el.textContent = String(pieceCount(function (card) { return kindsOf(card).includes(id); }));
+    });
+  }
+  function syncKitTags() {
+    const show = route.view === "kinds" && !!route.kind;
+    cards.forEach(function (card) {
+      let tag = card.querySelector(".kit-name");
+      if (!tag) {
+        tag = document.createElement("span");
+        tag.className = "kit-name";
+        card.querySelector(".kicker")?.prepend(tag);
+      }
+      tag.textContent = KIT_NAME[card.dataset.kit] || "";
+      tag.hidden = !show;
+    });
+  }
+  function syncNav() {
+    const current = route.view === "suite" ? "kits" : route.view;
+    indexnav?.querySelectorAll("a[data-view]").forEach(function (a) {
+      if (a.dataset.view === current) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    document.querySelectorAll("a[data-kind]").forEach(function (a) {
+      const on = route.view === "kinds" && route.kind === a.dataset.kind;
+      if (on) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  function syncAnnals() {
+    if (!rail) return;
+    rail.querySelectorAll("[data-era]").forEach(function (b) {
+      const id = b.dataset.era;
+      const on = route.view === "updates" && (route.era ? id === route.era : id === "all");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (!live || route.view !== "updates") return;
+    if (route.era) {
+      const u = UPDATES.find(function (x) { return x.id === route.era; });
+      if (u) live.textContent = "只看「" + u.title + "」这一批。再点一次，或点「全部馆藏」回到全馆。";
+      annalsCustom = true;
+      return;
+    }
+    if (annalsCustom) live.textContent = "看全部馆藏，从开馆到此刻。";
+  }
+  function paintCount(shown) {
+    let label = "套装";
+    let n = "4";
+    if (route.view === "kits") {
+      label = "套装";
+      n = String(Object.keys(KITS).length);
+    } else if (route.view === "suite") {
+      label = "这一套";
+      n = String(shown);
+    } else if (route.view === "kinds" && !route.kind) {
+      label = "品类";
+      n = String(2 + document.querySelectorAll("#kind-wrap .kind-item").length);
+    } else if (route.view === "kinds") {
+      label = "这一类";
+      n = String(shown);
+    } else if (route.era) {
+      label = "这一批";
+      n = String(shown);
+    } else {
+      label = "馆藏";
+      n = String(pieceCount(function () { return true; }));
+    }
+    if (countLabel) countLabel.textContent = label;
+    if (showing) showing.textContent = n;
+  }
+  function paintTitle() {
+    let title = "动势馆";
+    if (route.view === "suite" && KITS[route.kit]) title = KITS[route.kit].name + " · 动势馆";
+    else if (route.view === "kinds" && route.kind) title = (KIND_LABEL[route.kind] || route.kind) + " · 动势馆";
+    else if (route.view === "kinds") title = "品类 · 动势馆";
+    else if (route.view === "updates" && route.era) {
+      const u = UPDATES.find(function (x) { return x.id === route.era; });
+      title = (u ? u.title : "更新") + " · 动势馆";
+    } else if (route.view === "updates") title = "更新 · 动势馆";
+    document.title = title;
   }
   function apply() {
+    const hideResults = route.view === "kits" || (route.view === "kinds" && !route.kind);
+    if (viewKits) viewKits.hidden = route.view !== "kits";
+    if (viewKinds) {
+      viewKinds.hidden = route.view !== "kinds";
+      viewKinds.classList.toggle("is-browsing", route.view === "kinds" && !!route.kind);
+    }
+    if (viewUpdates) viewUpdates.hidden = route.view !== "updates";
+    if (suite) suite.hidden = route.view !== "suite";
+    if (kindHead) kindHead.hidden = !(route.view === "kinds" && route.kind);
+    if (results) results.hidden = hideResults;
+    if (route.view === "suite") paintSuite();
+    if (route.view === "kinds" && route.kind) {
+      if (kindTitle) kindTitle.textContent = KIND_LABEL[route.kind] || route.kind;
+      if (kindLead) kindLead.textContent = KIND_LEAD[route.kind] || "跨套装。卡片上写着所属的套装，现场仍可动手。";
+    }
     let shown = 0;
     let delay = 0;
     for (const el of items) {
-      const on = matches(el);
+      const on = !hideResults && matches(el);
       const was = !el.hidden;
       el.hidden = !on;
       if (!on || !el.classList.contains("card")) continue;
@@ -102,42 +439,46 @@
       }
     }
     booted = true;
-    if (empty) empty.hidden = shown !== 0;
-    if (showing) showing.textContent = String(shown);
-    for (const btn of buttons) {
-      const on = btn.dataset.filter === current;
-      btn.setAttribute("aria-checked", on ? "true" : "false");
+    if (empty) {
+      empty.hidden = hideResults || shown !== 0;
+      empty.textContent = route.view === "kinds" && shown === 0
+        ? "馆里还没有这一类。新的品类可以接在「其他」那一列。"
+        : "这一室暂时没有展品。";
     }
-    if (rail) {
-      rail.querySelectorAll("[data-era]").forEach(function (b) {
-        const id = b.dataset.era;
-        const on = era ? id === era : id === "all";
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-    }
+    syncKitTags();
+    syncNav();
+    syncAnnals();
+    showSound();
+    paintCount(shown);
+    paintTitle();
   }
-  function setFilter(key, scroll) {
-    if (!buttons.some((b) => b.dataset.filter === key)) key = "all";
-    current = key;
-    apply();
-    const bits = [];
-    if (key !== "all") bits.push(key);
-    if (era) bits.push("u-" + era);
-    const hash = bits.length ? "#" + bits.join(",") : "";
-    if (location.hash !== hash) history.replaceState(null, "", hash || location.pathname);
-    if (scroll) {
-      const active = buttons.find((b) => b.dataset.filter === key);
-      active?.scrollIntoView({ inline: "center", block: "nearest" });
+  function scrollToCurrent(mode) {
+    const behavior = mode === "boot" || D.reduced() ? "auto" : "smooth";
+    if (mode === "era" && route.era) {
+      const first = cards.find(function (c) { return c.dataset.update === route.era && !c.hidden; });
+      if (first) {
+        first.scrollIntoView({ behavior: behavior, block: "start" });
+        return;
+      }
     }
+    const target = route.view === "suite" ? suite : route.view === "updates" ? document.getElementById("annals") : library;
+    if (mode === "boot" && route.view === "kits") return;
+    target?.scrollIntoView({ behavior: behavior, block: "start" });
   }
-  function setEra(id, scrollTo) {
-    era = id && UPDATES.some((u) => u.id === id) ? id : null;
+  function render(scrollMode) {
+    const next = parseRoute(location.hash);
+    const want = next.hash === "#kits" && !location.hash ? "" : next.hash;
+    if ((location.hash || "") !== want) history.replaceState(null, "", want || location.pathname + location.search);
+    route = next;
     apply();
-    setFilter(current, false);
-    if (scrollTo && era) {
-      const first = cards.find((c) => c.dataset.update === era && !c.hidden);
-      first?.scrollIntoView({ behavior: D.reduced() ? "auto" : "smooth", block: "start" });
+    document.documentElement.dataset.booted = "1";
+    if (scrollMode !== "boot") {
+      const head = route.view === "suite" ? suiteTitle : route.view === "kinds" && route.kind ? kindTitle : null;
+      if (head && scrollMode !== "era") head.focus({ preventScroll: true });
     }
+    if (scrollMode === "boot") {
+      if (route.view !== "kits") scrollToCurrent("boot");
+    } else scrollToCurrent(scrollMode);
   }
 
   function paintCards() {
@@ -145,9 +486,9 @@
       try {
         const seen = localStorage.getItem(SEEN_KEY);
         if (!seen) return new Set();
-        const idx = UPDATES.findIndex((u) => u.id === seen);
-        if (idx < 0) return new Set(UPDATES.map((u) => u.id));
-        return new Set(UPDATES.slice(idx + 1).map((u) => u.id));
+        const idx = UPDATES.findIndex(function (u) { return u.id === seen; });
+        if (idx < 0) return new Set(UPDATES.map(function (u) { return u.id; }));
+        return new Set(UPDATES.slice(idx + 1).map(function (u) { return u.id; }));
       } catch (err) {
         return new Set();
       }
@@ -165,6 +506,14 @@
           catHost.append(span);
         });
       }
+      let tag = card.querySelector(".kit-name");
+      if (!tag) {
+        tag = document.createElement("span");
+        tag.className = "kit-name";
+        tag.hidden = true;
+        card.querySelector(".kicker")?.prepend(tag);
+      }
+      tag.textContent = KIT_NAME[card.dataset.kit] || "";
       const isLatest = card.dataset.update === LATEST;
       const isNew = isLatest || unseen.has(card.dataset.update);
       card.classList.toggle("is-fresh", Boolean(isNew));
@@ -189,7 +538,7 @@
     const allBtn = document.createElement("button");
     allBtn.type = "button";
     allBtn.dataset.era = "all";
-    allBtn.setAttribute("aria-pressed", era ? "false" : "true");
+    allBtn.setAttribute("aria-pressed", "true");
     allBtn.innerHTML = "<em>全部馆藏</em><span>由旧到新看</span>";
     all.append(allBtn);
     rail.append(all);
@@ -199,17 +548,17 @@
       btn.type = "button";
       btn.dataset.era = u.id;
       btn.className = u.id === LATEST ? "is-latest" : "";
-      btn.setAttribute("aria-pressed", era === u.id ? "true" : "false");
-      const n = cards.filter((c) => c.dataset.update === u.id).length;
+      btn.setAttribute("aria-pressed", "false");
+      const n = cards.filter(function (c) { return c.dataset.update === u.id; }).length;
       const tag = u.id === LATEST ? '<b class="fresh">本次更新</b>' : "<b>" + String(i + 1).padStart(2, "0") + "</b>";
       btn.innerHTML = tag + "<em>" + u.title + "</em><time datetime=\"" + u.at + "\">" + u.when + "</time><span>" + u.lead + (n ? " · " + n + " 件展品" : "") + "</span>";
       li.append(btn);
       rail.append(li);
     });
-    const missed = UPDATES.filter((u) => unseen.has(u.id));
+    const missed = UPDATES.filter(function (u) { return unseen.has(u.id); });
     if (live) {
       if (missed.length) {
-        const n = cards.filter((c) => missed.some((u) => u.id === c.dataset.update)).length;
+        const n = cards.filter(function (c) { return missed.some(function (u) { return u.id === c.dataset.update; }); }).length;
         live.textContent = "自你上次来访，新入馆 " + n + " 件。点「本次更新」先看新的。";
       } else {
         live.textContent = "开馆于 2026 年 11 月 30 日，由旧到新一件件加上来。本次更新是「" + UPDATES[UPDATES.length - 1].title + "」。";
@@ -222,42 +571,29 @@
   }
 
   function syncNavH() {
-    if (!filters) return;
-    const h = Math.round(filters.getBoundingClientRect().height);
+    if (!indexnav) return;
+    const h = Math.round(indexnav.getBoundingClientRect().height);
     document.documentElement.style.setProperty("--nav-h", h + "px");
   }
 
-  filters.addEventListener("click", function (e) {
-    const btn = e.target.closest("[data-filter]");
-    if (!btn) return;
-    setFilter(btn.dataset.filter, false);
-  });
-  filters.addEventListener("keydown", function (e) {
-    const order = ["ArrowRight", "ArrowLeft", "Home", "End"];
-    if (!order.includes(e.key)) return;
-    const i = buttons.indexOf(document.activeElement);
-    if (i < 0) return;
-    e.preventDefault();
-    let n = i;
-    if (e.key === "Home") n = 0;
-    else if (e.key === "End") n = buttons.length - 1;
-    else if (e.key === "ArrowRight") n = (i + 1) % buttons.length;
-    else n = (i - 1 + buttons.length) % buttons.length;
-    buttons[n].focus();
-    setFilter(buttons[n].dataset.filter, true);
-  });
   rail?.addEventListener("click", function (e) {
     const btn = e.target.closest("[data-era]");
     if (!btn) return;
-    const id = btn.dataset.era === "all" ? null : btn.dataset.era;
-    if (id === era || btn.dataset.era === "all") {
-      setEra(null, false);
-      if (live && btn.dataset.era === "all") live.textContent = "看全部馆藏，从开馆到此刻。";
+    const id = btn.dataset.era === "all" ? "" : btn.dataset.era;
+    let target = "#updates";
+    if (id && id !== route.era) target = "#updates/" + id;
+    pendingScroll = id && target !== "#updates" ? "era" : "view";
+    if ((location.hash || "#updates") === target || (target === "#updates" && location.hash === "#updates")) {
+      render(pendingScroll);
       return;
     }
-    setEra(id, true);
-    const u = UPDATES.find((x) => x.id === id);
-    if (live && u) live.textContent = "只看「" + u.title + "」这一批。再点一次，或点「全部馆藏」回到全馆。";
+    location.hash = target;
+  });
+
+  window.addEventListener("hashchange", function () {
+    const mode = pendingScroll;
+    pendingScroll = "view";
+    render(mode || "view");
   });
 
   function say(card, text) {
@@ -482,23 +818,12 @@
 
   const unseen = paintCards();
   paintAnnals(unseen);
-  updateCounts();
+  renderKindWrap();
+  syncCounts();
   syncNavH();
-  new ResizeObserver(syncNavH).observe(filters);
+  if (indexnav) new ResizeObserver(syncNavH).observe(indexnav);
   window.addEventListener("resize", syncNavH);
-
-  const raw = location.hash.replace("#", "");
-  const parts = raw.split(",").filter(Boolean);
-  const known = new Set(buttons.map((b) => b.dataset.filter));
-  let startFilter = "all";
-  let startEra = null;
-  for (const part of parts) {
-    if (part.startsWith("u-")) startEra = part.slice(2);
-    else if (known.has(part)) startFilter = part;
-    else if (known.has(raw)) startFilter = raw;
-  }
-  era = startEra && UPDATES.some((u) => u.id === startEra) ? startEra : null;
-  setFilter(startFilter, false);
+  render("boot");
 
   window.addEventListener("pagehide", rememberVisit);
   setTimeout(rememberVisit, 8000);
