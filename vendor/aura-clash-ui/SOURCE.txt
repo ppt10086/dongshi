@@ -1,0 +1,19 @@
+Aura Clash UI
+Author: Justin Finkelman
+Copyright (c) 2026 Justin Finkelman
+License: MIT. The full license is the LICENSE file in this directory.
+It must stay with these files.
+
+Source repository: https://github.com/finktheartist/aura-clash-ui
+Commit: 5097316240b75a64fe9958ef4700c2f141d59bc3
+Live gallery: https://aura-clash-ui.vercel.app/gallery/
+
+The file aura-clash.js in this directory is an unmodified copy of
+aura-clash.js from that commit: the official all-twelve bundle,
+built by the author from src/ with tools/build.mjs. Do not rewrite
+the effects.
+
+The optional sampled sound folder (sounds/*.wav) was not copied.
+Without it, the library falls back to sounds synthesized in the
+browser. This museum starts with AuraClash.muted = true; visitors
+can unmute from the invited-exhibit banner.

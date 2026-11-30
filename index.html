@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="zh-Hans" data-aura-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>动势馆</title>
+<meta name="description" content="可玩的前端设计博物馆。每件展品都在台上，点、拖、悬停才会发生。">
+<meta name="theme-color" content="#100e0c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/museum.css">
+</head>
+<body>
+<a class="skip" href="#grid">跳到展品</a>
+<div class="wrap">
+  <header class="mast">
+    <p class="ghost" aria-hidden="true">势</p>
+    <div class="mast-top">
+      <p class="eyebrow"><span>Dongshi</span><i></i><span>可玩的设计博物馆</span></p>
+      <p class="countline">正在展出 <b id="showing">44</b></p>
+    </div>
+    <div class="mast-main">
+      <div class="titleblock">
+        <h1>动势馆</h1>
+        <span class="seal" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" stroke-width="1.6" pathLength="1"/>
+            <circle cx="50" cy="50" r="40" stroke-width="0.8" pathLength="1"/>
+          </svg>
+          <b>现场</b>
+        </span>
+      </div>
+      <div class="manifesto">
+        <p class="lede">展品不是图片。每张卡片中央是一个能动手的现场：点、拖、悬停、输入、滚动。动效发生在手上，不贴在旁边。馆藏由旧到新，一件件加上来。</p>
+        <ol class="principles">
+          <li><span>01</span>弹簧要过冲，松手还记得速度。</li>
+          <li><span>02</span>字、光、材质、转场，各自成一件。</li>
+          <li><span>03</span>受邀控件原样陈列，署名留在卡片上。</li>
+          <li><span>04</span>能玩的，也该能用。</li>
+        </ol>
+      </div>
+    </div>
+    <p class="calm-note">系统要求减少动效。循环会停住，弹簧直接到位，展品仍可操作。</p>
+  </header>
+
+  <section class="annals" id="annals" aria-labelledby="annals-title">
+    <div class="annals-top">
+      <div>
+        <p class="eyebrow"><span>Annals</span><i></i><span>由旧到新</span></p>
+        <h2 id="annals-title">馆藏沿革</h2>
+      </div>
+      <p class="annals-live" id="annals-live">开馆于 2026 年 11 月 30 日，由旧到新一件件加上来。</p>
+    </div>
+    <ol class="annals-rail" id="annals-rail"></ol>
+  </section>
+
+  <nav class="filters" role="radiogroup" aria-label="展区">
+    <button type="button" role="radio" data-filter="all" aria-checked="true">全部 <span class="n">44</span></button>
+    <button type="button" role="radio" data-filter="motion" aria-checked="false">动效 <span class="n"></span></button>
+    <button type="button" role="radio" data-filter="micro" aria-checked="false">微交互 <span class="n"></span></button>
+    <button type="button" role="radio" data-filter="button" aria-checked="false">按钮与反馈 <span class="n"></span></button>
+    <button type="button" role="radio" data-filter="type" aria-checked="false">排版动效 <span class="n"></span></button>
+    <button type="button" role="radio" data-filter="transition" aria-checked="false">转场 <span class="n"></span></button>
+    <button type="button" role="radio" data-filter="cursor" aria-checked="false">光标 <span class="n"></span></button>
+    <button type="button" role="radio" data-filter="material" aria-checked="false">光影与材质 <span class="n"></span></button>
+    <button type="button" role="radio" data-filter="layout" aria-checked="false">布局 <span class="n"></span></button>
+    <button type="button" role="radio" data-filter="usable" aria-checked="false">可取用 <span class="n"></span></button>
+  </nav>
+
+  <main>
+    <div class="grid" id="grid">
+      <article class="card wide" id="ex-film" data-cats="material" data-added="2026-11-30" data-update="open">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">01</span><span class="cats"><span class="cat">光影与材质</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>薄膜</h2>
+        <p class="how">移动光源。点一下，膜的颜色偏一档。</p>
+
+        </header>
+        <div class="stage film play" data-mount="film"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"><button type="button" data-act="shift">偏一档色</button></div>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-magnetic" data-cats="micro" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">02</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>迎上来</h2>
+        <p class="how">指针靠近，按钮会迎上前。按下，再松开。</p>
+
+        </header>
+        <div class="stage play" data-mount="magnetic"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"></div>
+        <p class="use">用在主要按钮靠近指针时的迎上。</p>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-ink" data-cats="cursor" data-added="2026-11-30" data-update="open">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">03</span><span class="cats"><span class="cat">光标</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>墨迹</h2>
+        <p class="how">在纸上拖。悬停会留下短尾。可擦掉，或换成朱砂。</p>
+
+        </header>
+        <div class="stage ink play" data-mount="ink"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"><button type="button" data-act="clear">擦掉</button><button type="button" data-act="pigment">换成朱砂</button></div>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-type" data-cats="type" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">04</span><span class="cats"><span class="cat">排版动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>逐字</h2>
+        <p class="how">字逐个入场。指针会推开附近的字。按重播再来一次。</p>
+
+        </header>
+        <div class="stage play" data-mount="type"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"><button type="button" data-act="replay">重播</button></div>
+        <p class="use">用在标题、导语逐字入场。</p>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-tilt" data-cats="material" data-added="2026-11-30" data-update="open">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">05</span><span class="cats"><span class="cat">光影与材质</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>展柜光</h2>
+        <p class="how">在标本上移动。高光和倾斜跟着你走。</p>
+
+        </header>
+        <div class="stage tilt play" data-mount="tilt"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"></div>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-rooms" data-cats="transition" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">06</span><span class="cats"><span class="cat">转场</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>下一室</h2>
+        <p class="how">点下一室，或直接点页码。印会从旧位置走到新位置。</p>
+
+        </header>
+        <div class="stage" data-mount="rooms"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"></div>
+        <p class="use">用在分步流程、页与页之间的切换。</p>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-beads" data-cats="motion" data-added="2026-11-30" data-update="open">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">07</span><span class="cats"><span class="cat">动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>珠串</h2>
+        <p class="how">抓住任意一颗，甩出去。</p>
+
+        </header>
+        <div class="stage beads play" data-mount="beads"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"></div>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card wide" id="ex-bento" data-cats="layout" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">08</span><span class="cats"><span class="cat">布局</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>换位</h2>
+        <p class="how">拖动换位置。其余的格子会让出地方。也可以打乱。</p>
+
+        </header>
+        <div class="stage" data-mount="bento"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"><button type="button" data-act="shuffle">打乱</button></div>
+        <p class="use">用在可整理的格子、仪表盘、相册。</p>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card wide" id="ex-scroll" data-cats="type motion" data-added="2026-11-30" data-update="open">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">09</span><span class="cats"><span class="cat">排版动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>近与远</h2>
+        <p class="how">在这张卡片里滚动。近处的字走得快，远处的大字慢一点。</p>
+
+        </header>
+        <div class="stage scroll-stage" data-mount="scroll"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"></div>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-liquid" data-cats="micro" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">10</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>液态</h2>
+        <p class="how">拨动开关。液滴拖出一条尾，并进另一侧。</p>
+
+        </header>
+        <div class="stage" data-mount="liquid"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"></div>
+        <p class="use">用在设置里的开关。</p>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-menu" data-cats="layout micro" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">11</span><span class="cats"><span class="cat">布局</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>追随</h2>
+        <p class="how">在条目上移动。高亮用弹簧追过去，点一下就留下。</p>
+
+        </header>
+        <div class="stage" data-mount="menu"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"></div>
+        <p class="use">用在侧栏、列表里跟随指针的高亮。</p>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-thread" data-cats="motion" data-added="2026-11-30" data-update="open">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">12</span><span class="cats"><span class="cat">动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>丝线</h2>
+        <p class="how">拖动线头，或按放映。收回则从头再来。</p>
+
+        </header>
+        <div class="stage play" data-mount="thread"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"><button type="button" data-act="play">放映</button><button type="button" data-act="rewind">收回</button></div>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-hold" data-cats="button" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">13</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>按住确认</h2>
+        <p class="how">按住直到环走完。提前松手，环会退回去。</p>
+
+        </header>
+        <div class="stage" data-mount="hold"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"><button type="button" data-act="reset">重置</button></div>
+        <p class="use">用在删除、付款等需要按住确认的动作。</p>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-focus" data-cats="micro" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">14</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>焦点环</h2>
+        <p class="how">用 Tab 或指针。同一个环迁到下一项，圆角一起变。</p>
+
+        </header>
+        <div class="stage" data-mount="focus"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"></div>
+        <p class="use">用在同一组控件之间迁徙的焦点环。</p>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-drag" data-cats="motion micro" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">15</span><span class="cats"><span class="cat">动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>速度</h2>
+        <p class="how">快速拖动方块，再松手。它会记着你的速度，多走一步。</p>
+
+        </header>
+        <div class="stage drag play" data-mount="drag"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"></div>
+        <p class="use">用在松手后仍记得速度的拖拽。</p>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card wide" id="ex-cloth" data-cats="material motion" data-added="2026-11-30" data-update="cloth">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">16</span><span class="cats"><span class="cat">光影与材质</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>挂幅</h2>
+        <p class="how">拖动布面。褶会跟上手，松手再摊平。点一下，从那一点被提起。</p>
+
+        </header>
+        <div class="stage cloth play" data-mount="cloth"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"><button type="button" data-act="lift">提起一角</button></div>
+        <p class="credit"><span>本馆研究</span><span>受 Jesper Landberg《Cloth Posters》启发，现场为本馆重写</span><a href="https://tympanus.net/codrops/2026/11/17/cloth-posters-webgpu/" target="_blank" rel="noopener">Codrops 原文</a><a href="https://x.com/vaitko/status/2127122698971054357" target="_blank" rel="noopener">看见它的帖</a></p>
+      </article>
+
+<aside class="banner" data-cats="button micro layout motion" data-usable="1" data-added="2026-11-30" data-update="open">
+        <p class="eyebrow"><span>受邀展出</span><i></i><span>不是本馆的产品</span></p>
+        <h2>Sakuga VFX</h2>
+        <p>Justin Finkelman 写的十一个控件。平时很普通；动手时用弹簧压扁、过冲，并在同一张画布上画出烟、冲击、飞溅、斩击和拟声字。本馆按 MIT 许可原样陈列，效果没有改写。版权与许可全文在 vendor/sakuga-vfx/LICENSE。</p>
+        <p class="links">
+          <a href="https://github.com/finktheartist/sakuga-vfx" target="_blank" rel="noopener">GitHub 源码</a>
+          <a href="https://sakuga-vfx.vercel.app/gallery/" target="_blank" rel="noopener">原馆现场</a>
+          <a href="https://x.com/crtvTeknologist" target="_blank" rel="noopener">@crtvTeknologist</a>
+        </p>
+      </aside>
+
+      <article class="card" id="ex-button" data-cats="button" data-sk="button" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">17</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>确认与取消</h2>
+        <p class="how">点确认，等勾落下。再点取消。</p>
+
+        </header>
+        <div class="stage sk row">
+          <sakuga-button data-demo="primary">确认</sakuga-button>
+          <sakuga-button variant="secondary">取消</sakuga-button>
+        </div>
+        <p class="said" aria-live="polite">还没按下。</p>
+        <div class="acts"></div>
+        <p class="use">用在确认、取消，以及带完成态的主按钮。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/button/button.js">button.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-toggle" data-cats="button" data-sk="toggle" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">18</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>拨动</h2>
+        <p class="how">拨过去，再拨回来。开和关是两段画出来的动作。</p>
+
+        </header>
+        <div class="stage sk">
+          <sakuga-toggle label="通知"></sakuga-toggle>
+        </div>
+        <p class="said" aria-live="polite">还没拨。</p>
+        <div class="acts"></div>
+        <p class="use">用在设置里的开关。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/toggle/toggle.js">toggle.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-slider" data-cats="micro" data-sk="slider" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">19</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>快拖</h2>
+        <p class="how">快速拖动，在它还在动的时候松开。</p>
+
+        </header>
+        <div class="stage sk">
+          <sakuga-slider value="30" label="音量"></sakuga-slider>
+        </div>
+        <p class="said" aria-live="polite">停在 30。</p>
+        <div class="acts"></div>
+        <p class="use">用在音量、进度一类的滑杆。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/slider/slider.js">slider.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-checkbox" data-cats="button" data-sk="checkbox" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">20</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>勾选</h2>
+        <p class="how">勾上它。</p>
+
+        </header>
+        <div class="stage sk">
+          <sakuga-checkbox>记住我</sakuga-checkbox>
+        </div>
+        <p class="said" aria-live="polite">还没勾。</p>
+        <div class="acts"></div>
+        <p class="use">用在表单里的勾选。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/checkbox/checkbox.js">checkbox.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-radio" data-cats="button" data-sk="radio" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">21</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>改选</h2>
+        <p class="how">改选另一项。</p>
+
+        </header>
+        <div class="stage sk">
+          <sakuga-radio label="装裱">
+            <option value="paper" selected>纸本</option>
+            <option value="silk">绢本</option>
+          </sakuga-radio>
+        </div>
+        <p class="said" aria-live="polite">现在是纸本。</p>
+        <div class="acts"></div>
+        <p class="use">用在互斥选项。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/radio/radio.js">radio.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-input" data-cats="micro" data-sk="input" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">22</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>落字</h2>
+        <p class="how">点进去，打几个字。</p>
+
+        </header>
+        <div class="stage sk">
+          <sakuga-input label="句子" placeholder="写下一句"></sakuga-input>
+        </div>
+        <p class="said" aria-live="polite">还没写。</p>
+        <div class="acts"></div>
+        <p class="use">用在一行输入。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/input/input.js">input.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-tabs" data-cats="layout" data-sk="tabs" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">23</span><span class="cats"><span class="cat">布局</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>滑过去的标签</h2>
+        <p class="how">点另一个，或用左右方向键。</p>
+
+        </header>
+        <div class="stage sk">
+          <sakuga-tabs label="展厅">
+            <option value="xu">序厅</option>
+            <option value="zheng">正厅</option>
+            <option value="ku">库房</option>
+          </sakuga-tabs>
+        </div>
+        <p class="said" aria-live="polite">停在序厅。</p>
+        <div class="acts"></div>
+        <p class="use">用在一组平级标签之间的切换。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/tabs/tabs.js">tabs.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
+      </article>
+
+      <article class="card wide" id="ex-progress" data-cats="motion" data-sk="progress" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">24</span><span class="cats"><span class="cat">动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>云跟着走</h2>
+        <p class="how">它会自己一阵阵往前。点它，重新开始。</p>
+
+        </header>
+        <div class="stage sk">
+          <sakuga-progress demo label="装载"></sakuga-progress>
+        </div>
+        <p class="said" aria-live="polite">正在一阵阵前进。</p>
+        <div class="acts"></div>
+        <p class="use">用在装载、上传的进度。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/progress/progress.js">progress.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-rating" data-cats="micro" data-sk="rating" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">25</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>五颗</h2>
+        <p class="how">给满五颗。再点亮着的那颗，可以清空。</p>
+
+        </header>
+        <div class="stage sk">
+          <sakuga-rating label="这件展品"></sakuga-rating>
+        </div>
+        <p class="said" aria-live="polite">还没给。</p>
+        <div class="acts"></div>
+        <p class="use">用在五星评分。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/rating/rating.js">rating.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-toast" data-cats="button" data-sk="toast" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">26</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>抹进来</h2>
+        <p class="how">按保存。</p>
+
+        </header>
+        <div class="stage sk">
+          <div class="toast-col">
+            <sakuga-button variant="secondary" data-demo="save">保存</sakuga-button>
+            <sakuga-toast></sakuga-toast>
+          </div>
+        </div>
+        <p class="said" aria-live="polite">还没保存。</p>
+        <div class="acts"></div>
+        <p class="use">用在操作成功后的短提示。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/toast/toast.js">toast.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-tooltip" data-cats="micro" data-sk="tooltip" data-added="2026-11-30" data-update="open" data-usable="1">
+        <header class="card-head">
+
+          <p class="kicker"><span class="no">27</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+        <h2>弹出的注</h2>
+        <p class="how">悬停、聚焦，或点一下问号。</p>
+
+        </header>
+        <div class="stage sk">
+          <sakuga-tooltip text="注释放在物的旁边，而不是另一页。" label="关于这件展品"></sakuga-tooltip>
+        </div>
+        <p class="said" aria-live="polite">还没打开。</p>
+        <div class="acts"></div>
+        <p class="use">用在控件旁的短说明。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/sakuga-vfx/blob/58e1fae697fde98957d4bdad21e9ae8184bed7bf/tooltip/tooltip.js">tooltip.js</a><a href="https://sakuga-vfx.vercel.app/gallery/">原馆</a></p>
+      </article>
+
+      <aside class="banner" data-cats="button micro layout type" data-usable="1" data-added="2026-11-30" data-update="use">
+        <p class="eyebrow"><span>本次更新</span><i></i><span>可取用的控件</span></p>
+        <h2>能玩，也能用</h2>
+        <p>下面五件是本馆写的实用控件：分段、计数、抄下、送出、日夜。卡片上留着怎么用、谁写的、什么许可。现场仍是第一位，不是组件百科。</p>
+      </aside>
+
+      <article class="card" id="ex-segment" data-cats="layout micro" data-usable="1" data-added="2026-11-30" data-update="use">
+        <header class="card-head">
+          <p class="kicker"><span class="no">28</span><span class="cats"><span class="cat">布局</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>分段</h2>
+          <p class="how">点一段，或用左右方向键。滑块用弹簧追过去。</p>
+        </header>
+        <div class="stage" data-mount="segment"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"></div>
+        <p class="use">用在日周月、视图切换、设置里的分段选择。</p>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-digits" data-cats="type micro" data-usable="1" data-added="2026-11-30" data-update="use">
+        <header class="card-head">
+          <p class="kicker"><span class="no">29</span><span class="cats"><span class="cat">排版动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>计数</h2>
+          <p class="how">加一、减一，或换成另一个数。每一位自己翻过去。</p>
+        </header>
+        <div class="stage" data-mount="digits"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"></div>
+        <p class="use">用在价格、库存、人数、看板数字的变化。</p>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-copy" data-cats="button" data-usable="1" data-added="2026-11-30" data-update="use">
+        <header class="card-head">
+          <p class="kicker"><span class="no">30</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>抄下</h2>
+          <p class="how">把这条缓动曲线抄进剪贴板。按钮会变成「已抄下」。</p>
+        </header>
+        <div class="stage" data-mount="copy"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"></div>
+        <p class="use">用在复制链接、代码、邀请码时的反馈。</p>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-send" data-cats="button" data-usable="1" data-added="2026-11-30" data-update="use">
+        <header class="card-head">
+          <p class="kicker"><span class="no">31</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>送出</h2>
+          <p class="how">点一次，等环走完。再点，回到待送。</p>
+        </header>
+        <div class="stage" data-mount="send"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"></div>
+        <p class="use">用在表单提交、发送消息，要经过等待再完成。</p>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <article class="card" id="ex-daynight" data-cats="button micro" data-usable="1" data-added="2026-11-30" data-update="use">
+        <header class="card-head">
+          <p class="kicker"><span class="no">32</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>日夜</h2>
+          <p class="how">换成夜间，或回到白日。颜色从你按下的地方长出来。</p>
+        </header>
+        <div class="stage" data-mount="daynight"></div>
+        <p class="said" aria-live="polite"></p>
+        <div class="acts"></div>
+        <p class="use">用在外观切换，从按下处展开新的一层颜色。</p>
+        <p class="credit"><span>本馆研究</span><span>为本馆写的现场</span></p>
+      </article>
+
+      <aside class="banner" data-cats="button micro layout motion" data-usable="1" data-added="2026-11-30" data-update="aura">
+        <p class="eyebrow"><span>受邀展出</span><i></i><span>不是本馆的产品</span></p>
+        <h2>Aura Clash UI</h2>
+        <p>Justin Finkelman 新写的十二个控件。平时是按钮、滑杆、勾选；动手时会爆气、对波、闪步、斩击。本馆按 MIT 许可原样陈列，效果没有改写。音效默认关掉，可在下面打开。版权与许可全文在 vendor/aura-clash-ui/LICENSE。</p>
+        <p class="links">
+          <a href="https://github.com/finktheartist/aura-clash-ui" target="_blank" rel="noopener">GitHub 源码</a>
+          <a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆现场</a>
+          <a href="https://x.com/crtvTeknologist" target="_blank" rel="noopener">@crtvTeknologist</a>
+        </p>
+        <div class="acts"><button type="button" id="aura-sound">打开音效</button></div>
+      </aside>
+
+      <article class="card" id="ex-aura-button" data-cats="button" data-ac="button" data-added="2026-11-30" data-update="aura" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">33</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>一击</h2>
+          <p class="how">按住，再松开。冲击、气焰和拟声会一起出来。</p>
+        </header>
+        <div class="stage aura">
+          <aura-button label="放出"></aura-button>
+        </div>
+        <p class="said" aria-live="polite">还没按下。</p>
+        <div class="acts"></div>
+        <p class="use">用在需要一下爆发感的主按钮，按住再松开。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/button/button.js" target="_blank" rel="noopener">button/button.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-aura-slider" data-cats="micro motion" data-ac="slider" data-added="2026-11-30" data-update="aura" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">34</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>对波</h2>
+          <p class="how">拖动。两束在中间顶着；拖到头，弱的那束会断。</p>
+        </header>
+        <div class="stage aura">
+          <aura-slider value="50" label="对波"></aura-slider>
+        </div>
+        <p class="said" aria-live="polite">两束顶住了。</p>
+        <div class="acts"></div>
+        <p class="use">用在两边对拉的滑杆，中间是平衡点。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/slider/slider.js" target="_blank" rel="noopener">slider/slider.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card wide" id="ex-aura-meter" data-cats="motion" data-ac="meter" data-added="2026-11-30" data-update="aura" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">35</span><span class="cats"><span class="cat">动效</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>蓄力</h2>
+          <p class="how">点「再蓄一次」。从一级充到三级，每一档都不一样。</p>
+        </header>
+        <div class="stage aura">
+          <aura-meter value="0" label="蓄力"></aura-meter>
+        </div>
+        <p class="said" aria-live="polite">还是空的。</p>
+        <div class="acts"><button type="button" data-act="replay">再蓄一次</button></div>
+        <p class="use">用在装载、充能，要分得出阶段的进度。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/meter/meter.js" target="_blank" rel="noopener">meter/meter.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-aura-checkbox" data-cats="button" data-ac="checkbox" data-added="2026-11-30" data-update="aura" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">36</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>格挡</h2>
+          <p class="how">勾上三行：格挡、护甲碎裂、三连清空。</p>
+        </header>
+        <div class="stage aura">
+          <aura-checkbox items="格挡|碎甲|三连"></aura-checkbox>
+        </div>
+        <p class="said" aria-live="polite">还没勾。</p>
+        <div class="acts"></div>
+        <p class="use">用在一组要勾完的步骤，每一行有自己的反馈。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/checkbox/checkbox.js" target="_blank" rel="noopener">checkbox/checkbox.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-aura-toggle" data-cats="button" data-ac="toggle" data-added="2026-11-30" data-update="aura" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">37</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>闪步</h2>
+          <p class="how">打开，留下残影。再关上，烟散掉。</p>
+        </header>
+        <div class="stage aura">
+          <aura-toggle label="过载"></aura-toggle>
+        </div>
+        <p class="said" aria-live="polite">还没拨。</p>
+        <div class="acts"></div>
+        <p class="use">用在开关，开和关是两段完全不同的动作。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/toggle/toggle.js" target="_blank" rel="noopener">toggle/toggle.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-aura-tabs" data-cats="layout" data-ac="tabs" data-added="2026-11-30" data-update="aura" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">38</span><span class="cats"><span class="cat">布局</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>斩签</h2>
+          <p class="how">点另一个标签，一刀斩过去。</p>
+        </header>
+        <div class="stage aura">
+          <aura-tabs tabs="序厅|正厅|库房" panels="先看序。|进到正厅。|库房在更里面。"></aura-tabs>
+        </div>
+        <p class="said" aria-live="polite">停在序厅。</p>
+        <div class="acts"></div>
+        <p class="use">用在一组平级标签之间的切换，带走刀的方向。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/tabs/tabs.js" target="_blank" rel="noopener">tabs/tabs.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-aura-input" data-cats="micro" data-ac="input" data-added="2026-11-30" data-update="aura" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">39</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>连招</h2>
+          <p class="how">打几个字，按回车收招。</p>
+        </header>
+        <div class="stage aura">
+          <aura-input placeholder="写下口令，回车收招" label="口令"></aura-input>
+        </div>
+        <p class="said" aria-live="polite">还没写。</p>
+        <div class="acts"></div>
+        <p class="use">用在一行命令或搜索，回车是一次完整的收束。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/input/input.js" target="_blank" rel="noopener">input/input.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-aura-radio" data-cats="button" data-ac="radio" data-added="2026-11-30" data-update="aura" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">40</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>追踪</h2>
+          <p class="how">改选一项。两道追踪弹会打过去。</p>
+        </header>
+        <div class="stage aura">
+          <aura-radio value="Volt" label="元素"></aura-radio>
+        </div>
+        <p class="said" aria-live="polite">现在是 Volt。</p>
+        <div class="acts"></div>
+        <p class="use">用在互斥选项，选中的那一项被点名。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/radio/radio.js" target="_blank" rel="noopener">radio/radio.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-aura-hold" data-cats="button" data-ac="hold" data-added="2026-11-30" data-update="aura" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">41</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>印成</h2>
+          <p class="how">按住，直到印画完。松早了会退回。</p>
+        </header>
+        <div class="stage aura">
+          <aura-hold label="按住确认"></aura-hold>
+        </div>
+        <p class="said" aria-live="polite">还没按住。</p>
+        <div class="acts"></div>
+        <p class="use">用在不能撤销的确认，必须按住到头。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/hold/hold.js" target="_blank" rel="noopener">hold/hold.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-aura-toast" data-cats="button" data-ac="toast" data-added="2026-11-30" data-update="aura" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">42</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>切入</h2>
+          <p class="how">唤出一条通知。关掉时，它会被斩成两半。</p>
+        </header>
+        <div class="stage aura">
+          <aura-toast heading="入馆"></aura-toast>
+        </div>
+        <p class="said" aria-live="polite">还没唤出。</p>
+        <div class="acts"><button type="button" data-act="arrive">唤出通知</button></div>
+        <p class="use">用在要打断一下的通知，关掉也是一场动作。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/toast/toast.js" target="_blank" rel="noopener">toast/toast.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card wide" id="ex-aura-dropzone" data-cats="micro" data-ac="dropzone" data-added="2026-11-30" data-update="aura" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">43</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>锻入</h2>
+          <p class="how">把文件拖进去，或点选。会锻成一颗晶石。</p>
+        </header>
+        <div class="stage aura">
+          <aura-dropzone label="把文件拖进来"></aura-dropzone>
+        </div>
+        <p class="said" aria-live="polite">还是空的。</p>
+        <div class="acts"></div>
+        <p class="use">用在上传或投放文件，拖入和落下都看得到。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/dropzone/dropzone.js" target="_blank" rel="noopener">dropzone/dropzone.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-aura-copy" data-cats="button" data-ac="copy" data-added="2026-11-30" data-update="aura" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">44</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-11-30">11月30日入馆</time></p>
+          <h2>劈抄</h2>
+          <p class="how">悬停有电。点一下劈开，并抄进剪贴板。</p>
+        </header>
+        <div class="stage aura">
+          <aura-copy text="https://github.com/finktheartist/aura-clash-ui"></aura-copy>
+        </div>
+        <p class="said" aria-live="polite">还没抄。</p>
+        <div class="acts"></div>
+        <p class="use">用在复制链接或命令，抄下时有一记切开。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/copy/copy.js" target="_blank" rel="noopener">copy/copy.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+    </div>
+    <p class="empty" id="empty" hidden>这一室暂时没有展品。</p>
+  </main>
+
+  <footer class="colophon">
+    <p>动势馆。入口是 <code>index.html</code>。在站点根目录运行 <code>python3 -m http.server</code>，用浏览器打开它。</p>
+    <p>本馆研究的现场写在 <code>js/exhibits.js</code> 与 <code>js/usable.js</code>。Sakuga VFX 十一件、Aura Clash UI 十二件，作者都是 Justin Finkelman，MIT 许可，文件原样放在 <code>vendor/sakuga-vfx/</code> 与 <code>vendor/aura-clash-ui/</code>，版权声明在各自目录的 LICENSE。这不是 Sakuga、Aura Clash、X 或 Vercel 的官方站点。</p>
+    <p>效果画在页面上的一层画布里，会越过卡片。系统若开启「减少动态效果」，本馆研究的弹簧和循环会停住，操作还在。<a href="https://github.com/finktheartist/sakuga-vfx">sakuga-vfx</a> · <a href="https://github.com/finktheartist/aura-clash-ui">aura-clash-ui</a></p>
+  </footer>
+</div>
+<noscript><p class="noscript">动势馆需要脚本。展品是现场，不是静态图片。</p></noscript>
+<script defer src="vendor/sakuga-vfx/button.js"></script>
+<script defer src="vendor/sakuga-vfx/toggle.js"></script>
+<script defer src="vendor/sakuga-vfx/slider.js"></script>
+<script defer src="vendor/sakuga-vfx/checkbox.js"></script>
+<script defer src="vendor/sakuga-vfx/radio.js"></script>
+<script defer src="vendor/sakuga-vfx/input.js"></script>
+<script defer src="vendor/sakuga-vfx/tabs.js"></script>
+<script defer src="vendor/sakuga-vfx/progress.js"></script>
+<script defer src="vendor/sakuga-vfx/rating.js"></script>
+<script defer src="vendor/sakuga-vfx/toast.js"></script>
+<script defer src="vendor/sakuga-vfx/tooltip.js"></script>
+    <script type="module" src="vendor/aura-clash-ui/aura-clash.js"></script>
+<script defer src="js/runtime.js"></script>
+<script defer src="js/exhibits.js"></script>
+<script defer src="js/usable.js"></script>
+<script defer src="js/gallery.js"></script>
+</body>
+</html>

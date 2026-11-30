@@ -1,2 +1,110 @@
-# dongshi
-人大食堂菜单数据 · 由 HTML2GitHub 部署
+# 动势馆
+
+可玩的前端设计博物馆。每张卡片中央是一个现场：点、拖、悬停、输入、滚动，动效才发生。入口文件是 `index.html`。
+
+馆藏由旧到新一件件加上来。顶上的「馆藏沿革」记下每一次更新；每张卡片上有入馆日期。新入馆的展品带「最新」或「新」的标记。回来再看时，沿革会写出自上次来访后又加了哪几件。点沿革里的某一批，网格只留下那一次入馆的展品。
+
+这不是 Sakuga、Aura Clash、X 或 Vercel 的官方站点。Sakuga VFX 与 Aura Clash UI 的控件作为受邀展品，按 MIT 许可原样陈列。
+
+## 本地打开
+
+在站点根目录（本文件所在目录）运行：
+
+```sh
+python3 -m http.server 8742
+```
+
+浏览器打开 `http://127.0.0.1:8742/`。不需要构建。
+
+顶栏可以按展区过滤，也可看「可取用」：这些展品除了能玩，卡片上还写着可以用在什么地方。系统若开启「减少动态效果」，循环和过冲会停住，展品仍可操作。
+
+## 展品
+
+现有 44 件。编号按入馆顺序，不因后来的更新改号。
+
+### 本馆研究
+
+为本馆写的现场，不依赖第三方运行库。字体是 OFL 的 Fraunces 与 Noto Sans / Serif SC 子集。
+
+| 编号 | 展品 | 展区 | 入馆 | 怎么玩 |
+| --- | --- | --- | --- | --- |
+| 01 | 薄膜 | 光影与材质 | 2026-11-30 开馆 | 移动光源，点一下偏色。WebGL 着色器。 |
+| 02 | 迎上来 | 微交互 | 2026-11-30 开馆 | 指针靠近，按钮迎上前，按下会压扁。可取用。 |
+| 03 | 墨迹 | 光标 | 2026-11-30 开馆 | 拖出笔迹；悬停有短尾。可擦掉或换成朱砂。 |
+| 04 | 逐字 | 排版动效 | 2026-11-30 开馆 | 字逐个入场，指针推开附近的字。可取用。 |
+| 05 | 展柜光 | 光影与材质 | 2026-11-30 开馆 | 高光和倾斜跟着指针。 |
+| 06 | 下一室 | 转场 | 2026-11-30 开馆 | 三室切换，印从旧位置走到新位置。可取用。 |
+| 07 | 珠串 | 动效 | 2026-11-30 开馆 | 抓住一颗珠子甩出去。 |
+| 08 | 换位 | 布局 | 2026-11-30 开馆 | 拖动换位，其余格子让路。可取用。 |
+| 09 | 近与远 | 排版动效、动效 | 2026-11-30 开馆 | 在卡片里滚动，近处的字更快。 |
+| 10 | 液态 | 微交互 | 2026-11-30 开馆 | 液滴拖尾并进另一侧。可取用。 |
+| 11 | 追随 | 布局、微交互 | 2026-11-30 开馆 | 高亮用弹簧追上指针。可取用。 |
+| 12 | 丝线 | 动效 | 2026-11-30 开馆 | 拖动线头，或放映。 |
+| 13 | 按住确认 | 按钮与反馈 | 2026-11-30 开馆 | 按住直到环走完，提前松开会退回。可取用。 |
+| 14 | 焦点环 | 微交互 | 2026-11-30 开馆 | Tab 或点击，同一个环迁过去。可取用。 |
+| 15 | 速度 | 动效、微交互 | 2026-11-30 开馆 | 快速拖动后松手，方块记着速度。可取用。 |
+| 16 | 挂幅 | 光影与材质、动效 | 2026-11-30 开馆后稍后 | 拖动布面起褶，点一下从那一点提起。受 Jesper Landberg《Cloth Posters》启发，现场为本馆重写。 |
+| 28 | 分段 | 布局、微交互 | 2026-11-30 续展 | 滑块用弹簧追上选中的一段。可取用。 |
+| 29 | 计数 | 排版动效、微交互 | 2026-11-30 续展 | 加一、减一，或换成另一个数，每一位自己翻。可取用。 |
+| 30 | 抄下 | 按钮与反馈 | 2026-11-30 续展 | 把缓动曲线抄进剪贴板，按钮变成「已抄下」。可取用。 |
+| 31 | 送出 | 按钮与反馈 | 2026-11-30 续展 | 点一次等环走完，再点回到待送。可取用。 |
+| 32 | 日夜 | 按钮与反馈、微交互 | 2026-11-30 续展 | 颜色从按下的地方长出来，在白日和夜间之间切换。可取用。 |
+
+28–32 的现场写在 `js/usable.js`。
+
+### 受邀展出 · Sakuga VFX
+
+作者 Justin Finkelman（[@crtvTeknologist](https://x.com/crtvTeknologist)）。  
+仓库：[github.com/finktheartist/sakuga-vfx](https://github.com/finktheartist/sakuga-vfx)  
+现场：[sakuga-vfx.vercel.app/gallery](https://sakuga-vfx.vercel.app/gallery/)  
+本馆使用的提交：`58e1fae697fde98957d4bdad21e9ae8184bed7bf`  
+许可：MIT。版权与许可全文在 `vendor/sakuga-vfx/LICENSE`，来源说明在 `vendor/sakuga-vfx/SOURCE.txt`。组件文件未改。入馆于 2026-11-30 开馆，与前十五件本馆研究同一批。编号仍是 17–27，没有改。
+
+| 编号 | 展品 | 元素 | 文件 |
+| --- | --- | --- | --- |
+| 17 | 确认与取消 | `sakuga-button` | `button.js` |
+| 18 | 拨动 | `sakuga-toggle` | `toggle.js` |
+| 19 | 快拖 | `sakuga-slider` | `slider.js` |
+| 20 | 勾选 | `sakuga-checkbox` | `checkbox.js` |
+| 21 | 改选 | `sakuga-radio` | `radio.js` |
+| 22 | 落字 | `sakuga-input` | `input.js` |
+| 23 | 滑过去的标签 | `sakuga-tabs` | `tabs.js` |
+| 24 | 云跟着走 | `sakuga-progress` | `progress.js` |
+| 25 | 五颗 | `sakuga-rating` | `rating.js` |
+| 26 | 抹进来 | `sakuga-toast` | `toast.js` |
+| 27 | 弹出的注 | `sakuga-tooltip` | `tooltip.js` |
+
+这些控件平时是普通界面，也标了「可取用」。动手时会压扁、过冲，并在同一张画布上画出烟、冲击、飞溅、斩击和拟声字。画布盖在页面最上层，效果可以越过卡片。父级如果 `overflow: hidden`，按钮背后的爆发会被裁掉，所以这些展台和卡片都不裁切。
+
+拟声字和开关的 43 帧由作者用图像模型绘制后放进组件文件。开关文件大约 500 KB，其余每个大约 45 KB。
+
+### 受邀展出 · Aura Clash UI
+
+作者 Justin Finkelman（[@crtvTeknologist](https://x.com/crtvTeknologist)）。  
+仓库：[github.com/finktheartist/aura-clash-ui](https://github.com/finktheartist/aura-clash-ui)  
+现场：[aura-clash-ui.vercel.app/gallery](https://aura-clash-ui.vercel.app/gallery/)  
+本馆使用的提交：5097316240b75a64fe9958ef4700c2f141d59bc3  
+许可：MIT。版权与许可全文在 vendor/aura-clash-ui/LICENSE，来源说明在 vendor/aura-clash-ui/SOURCE.txt。aura-clash.js 是作者提供的十二件合集文件，未改。入馆于 2026-11-30 傍晚，编号 33-44。未收录采样音效；库在缺失时用浏览器合成音，本馆默认静音。
+
+| 编号 | 展品 | 元素 | 文件 |
+| --- | --- | --- | --- |
+| 33 | 一击 | aura-button | button/button.js |
+| 34 | 对波 | aura-slider | slider/slider.js |
+| 35 | 蓄力 | aura-meter | meter/meter.js |
+| 36 | 格挡 | aura-checkbox | checkbox/checkbox.js |
+| 37 | 闪步 | aura-toggle | toggle/toggle.js |
+| 38 | 斩签 | aura-tabs | tabs/tabs.js |
+| 39 | 连招 | aura-input | input/input.js |
+| 40 | 追踪 | aura-radio | radio/radio.js |
+| 41 | 印成 | aura-hold | hold/hold.js |
+| 42 | 切入 | aura-toast | toast/toast.js |
+| 43 | 锻入 | aura-dropzone | dropzone/dropzone.js |
+| 44 | 劈抄 | aura-copy | copy/copy.js |
+
+
+评分星标的无障碍名称由本馆在组件外部改成中文（「一颗」到「五颗」），没有改 Sakuga 的源文件。WebGL 不可用时，薄膜会显示一句说明。
+
+## 字体许可
+
+- Fraunces，Undercase Type，SIL Open Font License。只用了拉丁斜体。
+- Noto Sans SC、Noto Serif SC，Google，SIL Open Font License。仓库里是本页用字的子集。

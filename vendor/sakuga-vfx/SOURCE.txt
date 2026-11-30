@@ -1,0 +1,19 @@
+Sakuga VFX
+Author: Justin Finkelman
+Copyright (c) 2026 Justin Finkelman
+License: MIT. The full license is the LICENSE file in this directory.
+It must stay with these files.
+
+Source repository: https://github.com/finktheartist/sakuga-vfx
+Commit: 58e1fae697fde98957d4bdad21e9ae8184bed7bf
+Live gallery: https://sakuga-vfx.vercel.app/gallery/
+
+The JavaScript files in this directory are unmodified copies of the
+component files from that commit:
+
+  button.js  checkbox.js  input.js  progress.js  radio.js  rating.js
+  slider.js  tabs.js  toast.js  toggle.js  tooltip.js
+
+Each file is a custom element with no dependencies. The first one loaded
+sets window.SakugaFX; the rest reuse it, so the page shares one canvas
+and one animation loop. Do not rewrite the effects.
