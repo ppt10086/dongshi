@@ -16,10 +16,24 @@
   const KIT_NAME = {
     aura: "Aura Clash UI",
     sakuga: "Sakuga VFX",
+    hose: "Rubber Hose UI",
     "house-ui": "本馆控件",
     "house-study": "本馆研究",
   };
   const KITS = {
+    hose: {
+      kicker: "受邀套装 · 十一件",
+      name: "Rubber Hose UI",
+      by: "Justin Finkelman · MIT",
+      lead: "每个控件都是一个橡皮管卡通角色。按钮会被拍扁，滑杆是一把长号，通知是一台吐司机；下面仍是真正能用的控件。版权与许可全文在 vendor/rubber-hose-ui/LICENSE。",
+      note: "本馆按 MIT 许可原样陈列，效果没有改写。角色为浅色纸面而画，所以展台是米色的。这不是 Rubber Hose、X 或 Vercel 的官方站点。",
+      links: [
+        ["GitHub 源码", "https://github.com/finktheartist/rubber-hose-ui"],
+        ["原馆现场", "https://rubber-hose-ui.vercel.app"],
+        ["@crtvTeknologist", "https://x.com/crtvTeknologist"],
+        ["许可全文", "vendor/rubber-hose-ui/LICENSE"],
+      ],
+    },
     aura: {
       kicker: "受邀套装 · 十二件",
       name: "Aura Clash UI",
@@ -127,6 +141,13 @@
       when: "同日傍晚",
       title: "Aura Clash 入馆",
       lead: "新入十二件受邀控件：一击、对波、蓄力、格挡、闪步、斩签、连招、追踪、印成、切入、锻入、劈抄。",
+    },
+    {
+      id: "hose",
+      at: "2026-12-01",
+      when: "12月1日上午",
+      title: "Rubber Hose 入馆",
+      lead: "新入十一件受邀控件：一拍、点亮、长号、自勾、醒来、蘸墨、站起来、升温、合唱、叮一声、一啼。",
     },
   ];
   const LATEST = UPDATES[UPDATES.length - 1].id;
@@ -598,7 +619,7 @@
 
   function say(card, text) {
     const slot = card.querySelector(".said");
-    if (slot) slot.textContent = text;
+    if (slot) slot.textContent = String(text).replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"');
   }
   function localizeRating(el) {
     const names = ["一颗", "两颗", "三颗", "四颗", "五颗"];
@@ -734,6 +755,40 @@
       });
     }
   }
+
+  function wireHose(card) {
+    const kind = card.dataset.hose;
+    const el = card.querySelector("hose-" + kind);
+    if (!el) return;
+    el.addEventListener("hose:line", function (e) {
+      const text = e.detail && e.detail.text;
+      if (text) say(card, text);
+    });
+    if (kind === "toast") {
+      card.querySelector('[data-act="arrive"]')?.addEventListener("click", function () {
+        el.show("已入馆");
+      });
+      return;
+    }
+    if (kind === "progress") {
+      let timer = 0;
+      const run = function () {
+        if (timer) clearInterval(timer);
+        el.reset();
+        let t = 0;
+        timer = setInterval(function () {
+          t += 0.07;
+          el.set(Math.min(1, t));
+          if (t >= 1) {
+            clearInterval(timer);
+            timer = 0;
+          }
+        }, 120);
+      };
+      run();
+      card.querySelector('[data-act="replay"]')?.addEventListener("click", run);
+    }
+  }
   function wireSakuga(card) {
     const kind = card.dataset.sk;
     if (kind === "rating") {
@@ -814,6 +869,7 @@
   });
   document.querySelectorAll("[data-sk]").forEach(wireSakuga);
   document.querySelectorAll("[data-ac]").forEach(wireAura);
+  document.querySelectorAll("[data-hose]").forEach(wireHose);
   bootAura();
 
   const unseen = paintCards();
