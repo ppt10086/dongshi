@@ -17,6 +17,7 @@
     aura: "Aura Clash UI",
     sakuga: "Sakuga VFX",
     hose: "Rubber Hose UI",
+    soap: "Soap Film UI",
     "house-ui": "本馆控件",
     "house-study": "本馆研究",
   };
@@ -58,6 +59,19 @@
         ["原馆现场", "https://sakuga-vfx.vercel.app/gallery/"],
         ["@crtvTeknologist", "https://x.com/crtvTeknologist"],
         ["许可全文", "vendor/sakuga-vfx/LICENSE"],
+      ],
+    },
+    soap: {
+      kicker: "受邀套装 · 八件",
+      name: "Soap Film UI",
+      by: "Justin Finkelman · MIT",
+      lead: "每个控件都是一层会流动的皂膜。滑杆的填充会拉伸，按住会吹出一颗泡，菜单里的皂液会流到你点的那颗；下面仍是真正能用的控件。版权与许可全文在 vendor/soap-film-ui/LICENSE。",
+      note: "本馆按 MIT 许可原样陈列，效果没有改写。它们为白底而画，所以展台是白色的。音效默认关掉，可以在这里打开。这不是 Soap Film、X 或 Vercel 的官方站点。",
+      links: [
+        ["GitHub 源码", "https://github.com/finktheartist/soap-film-ui"],
+        ["原馆现场", "https://soap-film-ui.vercel.app"],
+        ["@crtvTeknologist", "https://x.com/crtvTeknologist"],
+        ["许可全文", "vendor/soap-film-ui/LICENSE"],
       ],
     },
     "house-ui": {
@@ -149,6 +163,13 @@
       title: "Rubber Hose 入馆",
       lead: "新入十一件受邀控件：一拍、点亮、长号、自勾、醒来、蘸墨、站起来、升温、合唱、叮一声、一啼。",
     },
+    {
+      id: "soap",
+      at: "2026-12-01",
+      when: "12月1日午前",
+      title: "Soap Film 入馆",
+      lead: "新入八件受邀控件：拉膜、吹泡、揭膜、倒进、分出、一抹、合泡、旋涡。",
+    },
   ];
   const LATEST = UPDATES[UPDATES.length - 1].id;
 
@@ -180,6 +201,8 @@
   const library = document.getElementById("library");
   const soundBtn = document.getElementById("aura-sound");
   const soundHome = soundBtn ? soundBtn.parentElement : null;
+  const soapBtn = document.getElementById("soap-sound");
+  const soapHome = soapBtn ? soapBtn.parentElement : null;
   let route = { view: "kits", hash: "#kits" };
   let booted = false;
   let annalsCustom = false;
@@ -247,17 +270,24 @@
     }
     return false;
   }
-  function placeSound(node) {
-    if (!soundBtn || !node || soundBtn.parentElement === node) return;
-    node.append(soundBtn);
+  function placeBtn(btn, node) {
+    if (!btn || !node || btn.parentElement === node) return;
+    node.append(btn);
   }
+  function placeSound(node) { placeBtn(soundBtn, node); }
   function showSound() {
     const auraOn = cards.some(function (card) { return !card.hidden && card.dataset.ac; });
+    const soapOn = cards.some(function (card) { return !card.hidden && card.dataset.soap; });
     const banner = soundHome && soundHome.closest(".banner");
+    const soapBanner = soapHome && soapHome.closest(".banner");
     if (route.view === "suite" && route.kit === "aura") placeSound(suiteTools);
     else if (route.view === "updates" && banner && !banner.hidden) placeSound(soundHome);
     else if (auraOn && route.view === "kinds") placeSound(kindTools);
     else if (soundHome) placeSound(soundHome);
+    if (route.view === "suite" && route.kit === "soap") placeBtn(soapBtn, suiteTools);
+    else if (route.view === "updates" && soapBanner && !soapBanner.hidden) placeBtn(soapBtn, soapHome);
+    else if (soapOn && route.view === "kinds") placeBtn(soapBtn, kindTools);
+    else if (soapHome) placeBtn(soapBtn, soapHome);
   }
   function fillEyebrow(node, text) {
     node.replaceChildren();
@@ -789,6 +819,134 @@
       card.querySelector('[data-act="replay"]')?.addEventListener("click", run);
     }
   }
+  function bootSoap() {
+    const SF = window.SoapFilm;
+    if (!SF) return;
+    SF.sound = false;
+    const btn = document.getElementById("soap-sound");
+    const sync = function () {
+      if (!btn) return;
+      btn.textContent = SF.sound ? "关掉音效" : "打开音效";
+    };
+    sync();
+    btn?.addEventListener("click", function () {
+      SF.sound = !SF.sound;
+      sync();
+    });
+  }
+  function wireSoap(card) {
+    const kind = card.dataset.soap;
+    const el = card.querySelector("soap-" + kind);
+    if (!el) return;
+    if (kind === "slider" || kind === "dial") {
+      const report = function () { say(card, "停在 " + el.value + "。"); };
+      el.addEventListener("input", report);
+      el.addEventListener("change", report);
+      return;
+    }
+    if (kind === "hold-button") {
+      el.addEventListener("confirm", function () { say(card, "泡破了，已送出。"); });
+      card.querySelector('[data-act="reset"]')?.addEventListener("click", function () {
+        el.reset();
+        say(card, "又回到按住之前。");
+      });
+      return;
+    }
+    if (kind === "pull-refresh") {
+      const seed = [
+        { initials: "林", name: "林澄", preview: "把样张放进了展柜", time: "2分" },
+        { initials: "周", name: "周南", preview: "刷新这一页看看", time: "刚刚" },
+        { initials: "方", name: "方序", preview: "膜会跟着缝涨满", time: "昨天" },
+      ];
+      const extras = [
+        { initials: "江", name: "江晚", preview: "新到的一条说明", time: "刚刚" },
+        { initials: "沈", name: "沈白", preview: "又来一条", time: "刚刚" },
+        { initials: "韩", name: "韩池", preview: "第三次刷新", time: "刚刚" },
+      ];
+      let n = 0;
+      el.items = seed.slice();
+      el.addEventListener("refresh", function (e) {
+        const row = extras[n % extras.length];
+        n += 1;
+        e.detail.waitUntil(new Promise(function (resolve) {
+          setTimeout(function () { resolve([row]); }, 900);
+        }));
+        say(card, "膜开着，正在等新的一行。");
+      });
+      el.addEventListener("refreshed", function (e) {
+        const row = e.detail && e.detail.row;
+        say(card, row ? "撕开了，进来了「" + row.name + "」。" : "撕开了，没有新的一行。");
+      });
+      card.querySelector('[data-act="refresh"]')?.addEventListener("click", function () { el.refresh(); });
+      return;
+    }
+    if (kind === "menu") {
+      const names = { home: "首页", search: "查找", inbox: "信箱", saved: "收藏", profile: "我" };
+      el.addEventListener("change", function () {
+        say(card, "流到「" + (names[el.value] || el.value) + "」。");
+      });
+      return;
+    }
+    if (kind === "fab") {
+      const names = { camera: "拍照", note: "纸条", mic: "录音", link: "链接" };
+      let justActed = false;
+      el.addEventListener("toggle", function (e) {
+        const open = e.detail && e.detail.open;
+        if (open) {
+          justActed = false;
+          say(card, "分出来了。");
+          return;
+        }
+        if (justActed) {
+          justActed = false;
+          return;
+        }
+        say(card, "合回去了。");
+      });
+      el.addEventListener("action", function (e) {
+        justActed = true;
+        const v = e.detail && e.detail.value;
+        say(card, "点了「" + (names[v] || v) + "」，那颗泡破了。");
+      });
+      return;
+    }
+    if (kind === "notifications") {
+      const start = [
+        { icon: "chat", title: "林澄", body: "把样张放进了展柜", time: "2分" },
+        { icon: "check", title: "已入馆", body: "Soap Film 八件已陈列", time: "刚刚" },
+        { icon: "bell", title: "提醒", body: "把一条抹掉试试", time: "刚才" },
+      ];
+      const more = [
+        { icon: "download", title: "新文件", body: "说明已放到边上", time: "刚刚" },
+        { icon: "calendar", title: "日程", body: "下午还有一场", time: "刚刚" },
+        { icon: "chat", title: "周南", body: "膜的颜色是算出来的", time: "刚刚" },
+      ];
+      let i = 0;
+      el.items = start.slice();
+      el.addEventListener("dismiss", function (e) {
+        const title = e.detail && e.detail.title;
+        say(card, title ? "抹掉了「" + title + "」。" : "抹掉了一条。");
+      });
+      card.querySelector('[data-act="push"]')?.addEventListener("click", function () {
+        const item = more[i % more.length];
+        i += 1;
+        const ok = el.push(item);
+        say(card, ok ? "来了「" + item.title + "」。" : "已经四条了，先抹掉一条。");
+      });
+      return;
+    }
+    if (kind === "tags") {
+      const names = { design: "设计", urgent: "紧急", audio: "声音", saved: "收藏" };
+      const label = function (groups) {
+        return (groups || []).map(function (g) {
+          return g.map(function (v) { return names[v] || v; }).join("＋");
+        }).join("，");
+      };
+      el.addEventListener("change", function () {
+        say(card, "现在是 " + label(el.groups) + "。");
+      });
+    }
+  }
   function wireSakuga(card) {
     const kind = card.dataset.sk;
     if (kind === "rating") {
@@ -870,7 +1028,9 @@
   document.querySelectorAll("[data-sk]").forEach(wireSakuga);
   document.querySelectorAll("[data-ac]").forEach(wireAura);
   document.querySelectorAll("[data-hose]").forEach(wireHose);
+  document.querySelectorAll("[data-soap]").forEach(wireSoap);
   bootAura();
+  bootSoap();
 
   const unseen = paintCards();
   paintAnnals(unseen);
