@@ -1,0 +1,35 @@
+Soap Film UI
+Author: Justin Finkelman
+Copyright (c) 2026 Justin Finkelman
+License: MIT. The full license is the LICENSE file in this directory.
+It must stay with these files.
+
+Source repository: https://github.com/finktheartist/soap-film-ui
+Commit: f53664251bb2120ae23b5e78f192240a5ab1830b
+Live gallery: https://soap-film-ui.vercel.app
+
+The JavaScript files in this directory are unmodified copies of the
+component files from that commit:
+
+  slider.js  hold-button.js  pull-refresh.js  menu.js
+  fab.js  notifications.js  tags.js  dial.js
+
+Each file is a custom element with no dependencies. The first one loaded
+sets window.SoapFilm; the rest reuse it, so the page shares one clock
+and one sound engine. Do not rewrite the effects.
+
+These controls are drawn for a white page. The museum shows them on a
+white stage so the thin-film colour and hairlines stay visible. The
+author's gallery chrome was not copied; it belongs to the author's
+gallery page, not to the controls.
+
+File checksums (sha256):
+  slider.js  96825  efb9c62de1c39a5a1e67af998a2c827add2bae07b9560b716cfd620f825f5a66
+  hold-button.js  89975  177f550fd7ad19e03a4e96c3936257e0896094c74f728f88cf36883d1cb123d3
+  pull-refresh.js  94378  dc4690b0e99d3c4e3522ef17e11e5d0c743e6742577e64d98c25d2de13a7ed64
+  menu.js  79608  220fb4db68c2c9855fdaa6b7ec8b7e37208ced3eecedbda226807bd5f5e38965
+  fab.js  90782  6e65292be6397c211944cedabcc8a4657bf7e36637ca745ea30d5104eac61caa
+  notifications.js  83509  fd0bfdc7ef1f39b1b8267fd325d3044c34ff136ce9a62ee3e8f0b6e5ac52b843
+  tags.js  85606  e492c83ea744834efb409ea8d5787e7ee01a92103ef9de0e250603f86ee0af17
+  dial.js  64635  b09692e62acb3b48bbba12b67cf4dc03b243bf69e18ea94878025d9e5ecbb0fd
+  LICENSE  1073  056e3d84530a1353df8ccad533823e2fd3a8cd94bec7dac2342b1d33eb60d624

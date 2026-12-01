@@ -83,8 +83,17 @@
           <p class="kit-foot"><b data-kit-count="hose">11</b> 件构件<span>进入这一套</span></p>
           <p class="kit-disclaimer">不是 Rubber Hose、X 或 Vercel 的官方站点</p>
         </a>
-        <a class="kit kit-house" href="#kit/house-ui">
+        <a class="kit kit-soap" href="#kit/soap">
           <span class="kit-idx" aria-hidden="true">04</span>
+          <p class="eyebrow"><span>受邀</span><i></i><span>MIT</span></p>
+          <h3>Soap Film UI</h3>
+          <p class="kit-by">Justin Finkelman</p>
+          <p class="kit-lead">八件同一套语言：控件都是皂膜。滑杆的填充会流动，按住会吹出一颗泡，菜单里的皂液会流到你点的那颗。</p>
+          <p class="kit-foot"><b data-kit-count="soap">8</b> 件构件<span>进入这一套</span></p>
+          <p class="kit-disclaimer">不是 Soap Film、X 或 Vercel 的官方站点</p>
+        </a>
+        <a class="kit kit-house" href="#kit/house-ui">
+          <span class="kit-idx" aria-hidden="true">05</span>
           <p class="eyebrow"><span>本馆</span><i></i><span>可取用</span></p>
           <h3>本馆控件</h3>
           <p class="kit-by">动势馆</p>
@@ -92,7 +101,7 @@
           <p class="kit-foot"><b data-kit-count="house-ui">14</b> 件构件<span>进入这一套</span></p>
         </a>
         <a class="kit kit-study" href="#kit/house-study">
-          <span class="kit-idx" aria-hidden="true">05</span>
+          <span class="kit-idx" aria-hidden="true">06</span>
           <p class="eyebrow"><span>本馆</span><i></i><span>研究</span></p>
           <h3>本馆研究</h3>
           <p class="kit-by">动势馆</p>
@@ -113,13 +122,13 @@
           <p class="eyebrow"><span>01</span><i></i><span>拿去用</span></p>
           <h3>组件</h3>
           <p>按钮、开关、滑杆、输入、标签、勾选、分段、计数、抄下、送出、日夜。能放进项目里的控件。</p>
-          <p class="kind-n"><b data-kind-count="control">48</b> 件</p>
+          <p class="kind-n"><b data-kind-count="control">56</b> 件</p>
         </a>
         <a class="kind-hero" href="#kind/motion" data-kind="motion">
           <p class="eyebrow"><span>02</span><i></i><span>运动本身</span></p>
           <h3>动效</h3>
           <p>薄膜、布、珠、丝、滚动、进度、蓄力。运动是题目，不只是控件上的装饰。</p>
-          <p class="kind-n"><b data-kind-count="motion">9</b> 件</p>
+          <p class="kind-n"><b data-kind-count="motion">11</b> 件</p>
         </a>
       </div>
       <div class="kind-more">
@@ -1043,6 +1052,154 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/rubber-hose-ui/blob/e1f52997ceb4752449deb145b35fa62d5cdd4caa/tooltip/tooltip.js" target="_blank" rel="noopener">tooltip.js</a><a href="https://rubber-hose-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
       </article>
 
+      <aside class="banner" data-cats="button micro layout motion material" data-usable="1" data-added="2026-12-01" data-update="soap">
+        <p class="eyebrow"><span>受邀展出</span><i></i><span>不是本馆的产品</span></p>
+        <h2>Soap Film UI</h2>
+        <p>Justin Finkelman 写的八个控件。每件都是一层会流动的皂膜：滑杆的填充会拉伸，按住会吹出一颗泡，菜单里的皂液会流到你点的那颗。颜色是按膜的厚度算出来的干涉色。下面仍是真正能用的控件。本馆按 MIT 许可原样陈列，效果没有改写。它们为白底而画，所以展台是白色的。音效默认关掉，可在下面打开。版权与许可全文在 vendor/soap-film-ui/LICENSE。</p>
+        <p class="links">
+          <a href="https://github.com/finktheartist/soap-film-ui" target="_blank" rel="noopener">GitHub 源码</a>
+          <a href="https://soap-film-ui.vercel.app" target="_blank" rel="noopener">原馆现场</a>
+          <a href="https://x.com/crtvTeknologist" target="_blank" rel="noopener">@crtvTeknologist</a>
+        </p>
+        <div class="acts"><button type="button" id="soap-sound">打开音效</button></div>
+      </aside>
+
+      <article class="card" id="ex-soap-slider" data-kit="soap" data-kind="control micro material" data-cats="micro material" data-soap="slider" data-added="2026-12-01" data-update="soap" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">56</span><span class="cats"><span class="cat">微交互</span><span class="cat">光影与材质</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>拉膜</h2>
+          <p class="how">拖这层膜。松手后，边角会冒出小泡，再合回去。</p>
+        </header>
+        <div class="stage soap">
+          <soap-slider value="40" label="音量" muted></soap-slider>
+        </div>
+        <p class="said" aria-live="polite">停在 40。</p>
+        <div class="acts"></div>
+        <p class="use">用在音量、进度一类的滑杆，填充是一层会流动的皂膜。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/soap-film-ui/blob/f53664251bb2120ae23b5e78f192240a5ab1830b/slider/slider.js" target="_blank" rel="noopener">slider.js</a><a href="https://soap-film-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-soap-hold" data-kit="soap" data-kind="control" data-cats="button" data-soap="hold-button" data-added="2026-12-01" data-update="soap" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">57</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>吹泡</h2>
+          <p class="how">按住。膜会鼓成泡；一直按到头，它会破掉并写「已送出」。</p>
+        </header>
+        <div class="stage soap">
+          <soap-hold-button label="按住送出" done-label="已送出" muted></soap-hold-button>
+        </div>
+        <p class="said" aria-live="polite">还没按住。</p>
+        <div class="acts"><button type="button" data-act="reset">再来一次</button></div>
+        <p class="use">用在不该误触的确认，按住才送出。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/soap-film-ui/blob/f53664251bb2120ae23b5e78f192240a5ab1830b/hold-button/hold-button.js" target="_blank" rel="noopener">hold-button.js</a><a href="https://soap-film-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card wide" id="ex-soap-refresh" data-kit="soap" data-kind="control motion material" data-cats="motion material" data-soap="pull-refresh" data-added="2026-12-01" data-update="soap" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">58</span><span class="cats"><span class="cat">动效</span><span class="cat">光影与材质</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>揭膜</h2>
+          <p class="how">把列表往下拉。裂开的缝里会涨满一层皂膜，加载完再整片撕开。</p>
+        </header>
+        <div class="stage soap">
+          <soap-pull-refresh muted></soap-pull-refresh>
+        </div>
+        <p class="said" aria-live="polite">往下拉，或点「刷新一次」。</p>
+        <div class="acts"><button type="button" data-act="refresh">刷新一次</button></div>
+        <p class="use">用在列表的下拉刷新，缝里的膜会跟着开口涨满。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/soap-film-ui/blob/f53664251bb2120ae23b5e78f192240a5ab1830b/pull-refresh/pull-refresh.js" target="_blank" rel="noopener">pull-refresh.js</a><a href="https://soap-film-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-soap-menu" data-kit="soap" data-kind="control layout" data-cats="layout" data-soap="menu" data-added="2026-12-01" data-update="soap" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">59</span><span class="cats"><span class="cat">布局</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>倒进</h2>
+          <p class="how">点另一颗泡。皂液会一颗颗流过去。</p>
+        </header>
+        <div class="stage soap">
+          <soap-menu label="主菜单" muted>
+            <option value="home" selected>首页</option>
+            <option value="search">查找</option>
+            <option value="inbox">信箱</option>
+            <option value="saved">收藏</option>
+            <option value="profile">我</option>
+          </soap-menu>
+        </div>
+        <p class="said" aria-live="polite">停在首页。</p>
+        <div class="acts"></div>
+        <p class="use">用在五项之间的切换，选中的那颗会涨大。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/soap-film-ui/blob/f53664251bb2120ae23b5e78f192240a5ab1830b/menu/menu.js" target="_blank" rel="noopener">menu.js</a><a href="https://soap-film-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-soap-fab" data-kit="soap" data-kind="control" data-cats="button" data-soap="fab" data-added="2026-12-01" data-update="soap" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">60</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>分出</h2>
+          <p class="how">点中间那颗。它会分出四颗动作泡；再点一颗，它会破掉。</p>
+        </header>
+        <div class="stage soap">
+          <soap-fab label="新建" muted>
+            <option value="camera" data-done="已拍">拍照</option>
+            <option value="note" data-done="已记下">纸条</option>
+            <option value="mic" data-done="已录">录音</option>
+            <option value="link" data-done="已抄下">链接</option>
+          </soap-fab>
+        </div>
+        <p class="said" aria-live="polite">还没打开。</p>
+        <div class="acts"></div>
+        <p class="use">用在新建一类的浮动按钮，中间一颗会分出动作。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/soap-film-ui/blob/f53664251bb2120ae23b5e78f192240a5ab1830b/fab/fab.js" target="_blank" rel="noopener">fab.js</a><a href="https://soap-film-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card wide" id="ex-soap-notes" data-kit="soap" data-kind="control" data-cats="button" data-soap="notifications" data-added="2026-12-01" data-update="soap" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">61</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>一抹</h2>
+          <p class="how">来一条通知，或把一条抹掉。泡沫会挤在一起，被抹的会破。</p>
+        </header>
+        <div class="stage soap">
+          <soap-notifications label="通知" muted></soap-notifications>
+        </div>
+        <p class="said" aria-live="polite">把一条抹掉，或点「来一条」。</p>
+        <div class="acts"><button type="button" data-act="push">来一条</button></div>
+        <p class="use">用在通知叠放，划掉即消失。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/soap-film-ui/blob/f53664251bb2120ae23b5e78f192240a5ab1830b/notifications/notifications.js" target="_blank" rel="noopener">notifications.js</a><a href="https://soap-film-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-soap-tags" data-kit="soap" data-kind="control micro" data-cats="micro" data-soap="tags" data-added="2026-12-01" data-update="soap" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">62</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>合泡</h2>
+          <p class="how">把一颗标签拖进另一颗，它们会合成一颗；再拉开，又会撕开。</p>
+        </header>
+        <div class="stage soap">
+          <soap-tags label="标签" muted>
+            <option value="design">设计</option>
+            <option value="urgent" data-color="#EE5A6F">紧急</option>
+            <option value="audio">声音</option>
+            <option value="saved">收藏</option>
+          </soap-tags>
+        </div>
+        <p class="said" aria-live="polite">四颗还分开着。</p>
+        <div class="acts"></div>
+        <p class="use">用在可以合并的标签。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/soap-film-ui/blob/f53664251bb2120ae23b5e78f192240a5ab1830b/tags/tags.js" target="_blank" rel="noopener">tags.js</a><a href="https://soap-film-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-soap-dial" data-kit="soap" data-kind="control micro" data-cats="micro" data-soap="dial" data-added="2026-12-01" data-update="soap" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">63</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>旋涡</h2>
+          <p class="how">抓住边上的珠，转这只旋钮。转得越快，涡旋越紧。</p>
+        </header>
+        <div class="stage soap">
+          <soap-dial value="28" label="音量" muted></soap-dial>
+        </div>
+        <p class="said" aria-live="polite">停在 28。</p>
+        <div class="acts"></div>
+        <p class="use">用在音量一类的旋钮，膜会跟着转成涡旋。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/soap-film-ui/blob/f53664251bb2120ae23b5e78f192240a5ab1830b/dial/dial.js" target="_blank" rel="noopener">dial.js</a><a href="https://soap-film-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
     </div>
     <p class="empty" id="empty" hidden>这一室暂时没有展品。</p>
     </main>
@@ -1050,8 +1207,8 @@
 
   <footer class="colophon">
     <p>动势馆。入口是 <code>index.html</code>，默认从套装进入；品类把组件和动效分开，更新是馆藏沿革。在站点根目录运行 <code>python3 -m http.server</code>，用浏览器打开它。</p>
-    <p>本馆研究的现场写在 <code>js/exhibits.js</code> 与 <code>js/usable.js</code>。Sakuga VFX 十一件、Aura Clash UI 十二件、Rubber Hose UI 十一件，作者都是 Justin Finkelman，MIT 许可，文件原样放在 <code>vendor/sakuga-vfx/</code>、<code>vendor/aura-clash-ui/</code> 与 <code>vendor/rubber-hose-ui/</code>，版权声明在各自目录的 LICENSE。这不是 Sakuga、Aura Clash、Rubber Hose、X 或 Vercel 的官方站点。</p>
-    <p>效果画在页面上的一层画布里，会越过卡片。系统若开启「减少动态效果」，本馆研究的弹簧和循环会停住，操作还在。<a href="https://github.com/finktheartist/sakuga-vfx">sakuga-vfx</a> · <a href="https://github.com/finktheartist/aura-clash-ui">aura-clash-ui</a> · <a href="https://github.com/finktheartist/rubber-hose-ui">rubber-hose-ui</a></p>
+    <p>本馆研究的现场写在 <code>js/exhibits.js</code> 与 <code>js/usable.js</code>。Sakuga VFX 十一件、Aura Clash UI 十二件、Rubber Hose UI 十一件、Soap Film UI 八件，作者都是 Justin Finkelman，MIT 许可，文件原样放在 <code>vendor/sakuga-vfx/</code>、<code>vendor/aura-clash-ui/</code>、<code>vendor/rubber-hose-ui/</code> 与 <code>vendor/soap-film-ui/</code>，版权声明在各自目录的 LICENSE。这不是 Sakuga、Aura Clash、Rubber Hose、Soap Film、X 或 Vercel 的官方站点。</p>
+    <p>效果画在页面上的一层画布里，会越过卡片。系统若开启「减少动态效果」，本馆研究的弹簧和循环会停住，操作还在。<a href="https://github.com/finktheartist/sakuga-vfx">sakuga-vfx</a> · <a href="https://github.com/finktheartist/aura-clash-ui">aura-clash-ui</a> · <a href="https://github.com/finktheartist/rubber-hose-ui">rubber-hose-ui</a> · <a href="https://github.com/finktheartist/soap-film-ui">soap-film-ui</a></p>
   </footer>
 </div>
 <noscript><p class="noscript">动势馆需要脚本。展品是现场，不是静态图片。</p></noscript>
@@ -1077,6 +1234,14 @@
 <script defer src="vendor/rubber-hose-ui/rating.js"></script>
 <script defer src="vendor/rubber-hose-ui/toast.js"></script>
 <script defer src="vendor/rubber-hose-ui/tooltip.js"></script>
+<script defer src="vendor/soap-film-ui/slider.js"></script>
+<script defer src="vendor/soap-film-ui/hold-button.js"></script>
+<script defer src="vendor/soap-film-ui/pull-refresh.js"></script>
+<script defer src="vendor/soap-film-ui/menu.js"></script>
+<script defer src="vendor/soap-film-ui/fab.js"></script>
+<script defer src="vendor/soap-film-ui/notifications.js"></script>
+<script defer src="vendor/soap-film-ui/tags.js"></script>
+<script defer src="vendor/soap-film-ui/dial.js"></script>
     <script type="module" src="vendor/aura-clash-ui/aura-clash.js"></script>
 <script defer src="js/runtime.js"></script>
 <script defer src="js/exhibits.js"></script>
