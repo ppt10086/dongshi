@@ -92,8 +92,17 @@
           <p class="kit-foot"><b data-kit-count="soap">8</b> 件构件<span>进入这一套</span></p>
           <p class="kit-disclaimer">不是 Soap Film、X 或 Vercel 的官方站点</p>
         </a>
-        <a class="kit kit-house" href="#kit/house-ui">
+        <a class="kit kit-bench" href="#kit/bench">
           <span class="kit-idx" aria-hidden="true">05</span>
+          <p class="eyebrow"><span>受邀</span><i></i><span>MIT</span></p>
+          <h3>ScreenBench 微动效</h3>
+          <p class="kit-by">朝朝</p>
+          <p class="kit-lead">八件开源的物理弹簧微动效：流光胶囊、灵动岛、磁吸底栏、复制按钮、购物车角标。零依赖，可直接拿去用。</p>
+          <p class="kit-foot"><b data-kit-count="bench">8</b> 件构件<span>进入这一套</span></p>
+          <p class="kit-disclaimer">不是 ScreenBench 的官方站点</p>
+        </a>
+        <a class="kit kit-house" href="#kit/house-ui">
+          <span class="kit-idx" aria-hidden="true">06</span>
           <p class="eyebrow"><span>本馆</span><i></i><span>可取用</span></p>
           <h3>本馆控件</h3>
           <p class="kit-by">动势馆</p>
@@ -101,7 +110,7 @@
           <p class="kit-foot"><b data-kit-count="house-ui">14</b> 件构件<span>进入这一套</span></p>
         </a>
         <a class="kit kit-study" href="#kit/house-study">
-          <span class="kit-idx" aria-hidden="true">06</span>
+          <span class="kit-idx" aria-hidden="true">07</span>
           <p class="eyebrow"><span>本馆</span><i></i><span>研究</span></p>
           <h3>本馆研究</h3>
           <p class="kit-by">动势馆</p>
@@ -122,13 +131,13 @@
           <p class="eyebrow"><span>01</span><i></i><span>拿去用</span></p>
           <h3>组件</h3>
           <p>按钮、开关、滑杆、输入、标签、勾选、分段、计数、抄下、送出、日夜。能放进项目里的控件。</p>
-          <p class="kind-n"><b data-kind-count="control">56</b> 件</p>
+          <p class="kind-n"><b data-kind-count="control">60</b> 件</p>
         </a>
         <a class="kind-hero" href="#kind/motion" data-kind="motion">
           <p class="eyebrow"><span>02</span><i></i><span>运动本身</span></p>
           <h3>动效</h3>
           <p>薄膜、布、珠、丝、滚动、进度、蓄力。运动是题目，不只是控件上的装饰。</p>
-          <p class="kind-n"><b data-kind-count="motion">11</b> 件</p>
+          <p class="kind-n"><b data-kind-count="motion">15</b> 件</p>
         </a>
       </div>
       <div class="kind-more">
@@ -1200,6 +1209,137 @@
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/soap-film-ui/blob/f53664251bb2120ae23b5e78f192240a5ab1830b/dial/dial.js" target="_blank" rel="noopener">dial.js</a><a href="https://soap-film-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
       </article>
 
+
+      <aside class="banner" data-cats="button micro layout motion type" data-usable="1" data-added="2026-12-01" data-update="bench">
+        <p class="eyebrow"><span>受邀展出</span><i></i><span>不是本馆的产品</span></p>
+        <h2>ScreenBench 微动效</h2>
+        <p>朝朝写的八件开源物理弹簧微动效。流光绕着胶囊走，灵动岛会过冲变形，底栏按高斯曲线抬升邻近的图标。复制按钮、购物车角标、逐字揭示都可以直接放进项目。本馆按 MIT 许可原样陈列，效果没有改写。另外 28 件 Pro 动效和多屏风格库没有收录。版权与许可全文在 vendor/screenbench/LICENSE。</p>
+        <p class="links">
+          <a href="https://github.com/xintu1314/screenbench" target="_blank" rel="noopener">GitHub 源码</a>
+          <a href="https://screenbench.dev/studio/" target="_blank" rel="noopener">原馆现场</a>
+          <a href="https://x.com/DZhao63405" target="_blank" rel="noopener">@DZhao63405</a>
+        </p>
+      </aside>
+
+      <article class="card" id="ex-bench-pill" data-kit="bench" data-kind="motion micro" data-cats="motion micro" data-bench="ai-thought-pill" data-added="2026-12-01" data-update="bench" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">64</span><span class="cats"><span class="cat">动效</span><span class="cat">微交互</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>流光</h2>
+          <p class="how">看这颗胶囊自己转。银白流光绕边走，字会翻到下一句。</p>
+        </header>
+        <div class="stage bench">
+          <bench-motion motion="ai-thought-pill"></bench-motion>
+        </div>
+        <p class="said" aria-live="polite">它在自己轮换句子。</p>
+        <div class="acts"></div>
+        <p class="use">用在 Agent 或生成中的状态条，边框走一圈流光，提示在翻面。</p>
+        <p class="credit"><span>朝朝 / ScreenBench</span><span>MIT</span><a href="https://github.com/xintu1314/screenbench/blob/c1644c1a0f1a38f06dbdef36331a1d59a793f87b/src/motions.js" target="_blank" rel="noopener">motions.js</a><a href="https://screenbench.dev/studio/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-bench-island" data-kit="bench" data-kind="control micro" data-cats="micro" data-bench="dynamic-island-morph" data-added="2026-12-01" data-update="bench" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">65</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>灵岛</h2>
+          <p class="how">点黑岛。它会从紧凑拉成聆听，再弹成支付完成。</p>
+        </header>
+        <div class="stage bench">
+          <bench-motion motion="dynamic-island-morph"></bench-motion>
+        </div>
+        <p class="said" aria-live="polite">点一下，或看它自己切换。</p>
+        <div class="acts"></div>
+        <p class="use">用在顶部状态岛：紧凑、聆听、完成三种宽度用弹簧过冲切换。</p>
+        <p class="credit"><span>朝朝 / ScreenBench</span><span>MIT</span><a href="https://github.com/xintu1314/screenbench/blob/c1644c1a0f1a38f06dbdef36331a1d59a793f87b/src/motions.js" target="_blank" rel="noopener">motions.js</a><a href="https://screenbench.dev/studio/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card wide" id="ex-bench-dock" data-kit="bench" data-kind="control layout micro" data-cats="layout micro" data-bench="magnetic-dock" data-added="2026-12-01" data-update="bench" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">66</span><span class="cats"><span class="cat">布局</span><span class="cat">微交互</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>磁栏</h2>
+          <p class="how">把指针划过底栏。邻近的图标会跟着抬升放大。</p>
+        </header>
+        <div class="stage bench">
+          <bench-motion motion="magnetic-dock"></bench-motion>
+        </div>
+        <p class="said" aria-live="polite">划过图标，或看它自己巡航。</p>
+        <div class="acts"></div>
+        <p class="use">用在桌面式底栏，邻近图标按高斯曲线抬升缩放。</p>
+        <p class="credit"><span>朝朝 / ScreenBench</span><span>MIT</span><a href="https://github.com/xintu1314/screenbench/blob/c1644c1a0f1a38f06dbdef36331a1d59a793f87b/src/motions.js" target="_blank" rel="noopener">motions.js</a><a href="https://screenbench.dev/studio/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-bench-orbit" data-kit="bench" data-kind="motion" data-cats="motion" data-bench="six-dot-orbit" data-added="2026-12-01" data-update="bench" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">67</span><span class="cats"><span class="cat">动效</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>追点</h2>
+          <p class="how">六颗点沿轨道追逐，尾迹渐渐变淡。</p>
+        </header>
+        <div class="stage bench">
+          <bench-motion motion="six-dot-orbit"></bench-motion>
+        </div>
+        <p class="said" aria-live="polite">它在自己转。</p>
+        <div class="acts"></div>
+        <p class="use">用在轻量加载指示，六颗点沿轨道追逐。</p>
+        <p class="credit"><span>朝朝 / ScreenBench</span><span>MIT</span><a href="https://github.com/xintu1314/screenbench/blob/c1644c1a0f1a38f06dbdef36331a1d59a793f87b/src/motions.js" target="_blank" rel="noopener">motions.js</a><a href="https://screenbench.dev/studio/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-bench-copy" data-kit="bench" data-kind="control" data-cats="button" data-bench="copy-button" data-added="2026-12-01" data-update="bench" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">68</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>抄成</h2>
+          <p class="how">点「Copy link」。它会弹成高亮的「Copied」，再自行回去。</p>
+        </header>
+        <div class="stage bench">
+          <bench-motion motion="copy-button"></bench-motion>
+        </div>
+        <p class="said" aria-live="polite">点一下，或看它自己演示。</p>
+        <div class="acts"></div>
+        <p class="use">用在复制链接一类的按钮，成功后弹性切换文案。</p>
+        <p class="credit"><span>朝朝 / ScreenBench</span><span>MIT</span><a href="https://github.com/xintu1314/screenbench/blob/c1644c1a0f1a38f06dbdef36331a1d59a793f87b/src/motions.js" target="_blank" rel="noopener">motions.js</a><a href="https://screenbench.dev/studio/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-bench-cart" data-kit="bench" data-kind="control micro" data-cats="button micro" data-bench="cart-badge" data-added="2026-12-01" data-update="bench" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">69</span><span class="cats"><span class="cat">按钮与反馈</span><span class="cat">微交互</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>入袋</h2>
+          <p class="how">点「+」。袋子轻跳，右上角的数字会弹一下并加一。</p>
+        </header>
+        <div class="stage bench">
+          <bench-motion motion="cart-badge"></bench-motion>
+        </div>
+        <p class="said" aria-live="polite">点加号，数字会跳。</p>
+        <div class="acts"></div>
+        <p class="use">用在加入购物车，袋子和角标一起弹性跳一下。</p>
+        <p class="credit"><span>朝朝 / ScreenBench</span><span>MIT</span><a href="https://github.com/xintu1314/screenbench/blob/c1644c1a0f1a38f06dbdef36331a1d59a793f87b/src/motions.js" target="_blank" rel="noopener">motions.js</a><a href="https://screenbench.dev/studio/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-bench-reveal" data-kit="bench" data-kind="motion type" data-cats="type motion" data-bench="text-reveal" data-added="2026-12-01" data-update="bench" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">70</span><span class="cats"><span class="cat">排版动效</span><span class="cat">动效</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>揭字</h2>
+          <p class="how">点这行字，或等它自己再来一遍。字母会波浪着翻上来。</p>
+        </header>
+        <div class="stage bench">
+          <bench-motion motion="text-reveal"></bench-motion>
+        </div>
+        <p class="said" aria-live="polite">点一下重播，或看它循环。</p>
+        <div class="acts"></div>
+        <p class="use">用在短标题入场，字符按错峰弹簧翻上来。</p>
+        <p class="credit"><span>朝朝 / ScreenBench</span><span>MIT</span><a href="https://github.com/xintu1314/screenbench/blob/c1644c1a0f1a38f06dbdef36331a1d59a793f87b/src/motions.js" target="_blank" rel="noopener">motions.js</a><a href="https://screenbench.dev/studio/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-bench-orb" data-kit="bench" data-kind="motion" data-cats="motion" data-bench="breath-orb" data-added="2026-12-01" data-update="bench" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">71</span><span class="cats"><span class="cat">动效</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>息光</h2>
+          <p class="how">看这颗光球慢慢胀缩，外圈跟着呼吸。</p>
+        </header>
+        <div class="stage bench">
+          <bench-motion motion="breath-orb"></bench-motion>
+        </div>
+        <p class="said" aria-live="polite">它在自己呼吸。</p>
+        <div class="acts"></div>
+        <p class="use">用在冥想、语音对话或等待态，核心和外圈错峰呼吸。</p>
+        <p class="credit"><span>朝朝 / ScreenBench</span><span>MIT</span><a href="https://github.com/xintu1314/screenbench/blob/c1644c1a0f1a38f06dbdef36331a1d59a793f87b/src/motions.js" target="_blank" rel="noopener">motions.js</a><a href="https://screenbench.dev/studio/" target="_blank" rel="noopener">原馆</a></p>
+      </article>
     </div>
     <p class="empty" id="empty" hidden>这一室暂时没有展品。</p>
     </main>
@@ -1207,8 +1347,8 @@
 
   <footer class="colophon">
     <p>动势馆。入口是 <code>index.html</code>，默认从套装进入；品类把组件和动效分开，更新是馆藏沿革。在站点根目录运行 <code>python3 -m http.server</code>，用浏览器打开它。</p>
-    <p>本馆研究的现场写在 <code>js/exhibits.js</code> 与 <code>js/usable.js</code>。Sakuga VFX 十一件、Aura Clash UI 十二件、Rubber Hose UI 十一件、Soap Film UI 八件，作者都是 Justin Finkelman，MIT 许可，文件原样放在 <code>vendor/sakuga-vfx/</code>、<code>vendor/aura-clash-ui/</code>、<code>vendor/rubber-hose-ui/</code> 与 <code>vendor/soap-film-ui/</code>，版权声明在各自目录的 LICENSE。这不是 Sakuga、Aura Clash、Rubber Hose、Soap Film、X 或 Vercel 的官方站点。</p>
-    <p>效果画在页面上的一层画布里，会越过卡片。系统若开启「减少动态效果」，本馆研究的弹簧和循环会停住，操作还在。<a href="https://github.com/finktheartist/sakuga-vfx">sakuga-vfx</a> · <a href="https://github.com/finktheartist/aura-clash-ui">aura-clash-ui</a> · <a href="https://github.com/finktheartist/rubber-hose-ui">rubber-hose-ui</a> · <a href="https://github.com/finktheartist/soap-film-ui">soap-film-ui</a></p>
+    <p>本馆研究的现场写在 <code>js/exhibits.js</code> 与 <code>js/usable.js</code>。Sakuga VFX 十一件、Aura Clash UI 十二件、Rubber Hose UI 十一件、Soap Film UI 八件，作者都是 Justin Finkelman，MIT 许可，文件原样放在 <code>vendor/sakuga-vfx/</code>、<code>vendor/aura-clash-ui/</code>、<code>vendor/rubber-hose-ui/</code> 与 <code>vendor/soap-film-ui/</code>。ScreenBench 微动效八件，作者朝朝，MIT 许可，八件免费运动载荷原样放在 <code>vendor/screenbench/</code>。版权声明在各自目录的 LICENSE。这不是 Sakuga、Aura Clash、Rubber Hose、Soap Film、ScreenBench、X 或 Vercel 的官方站点。</p>
+    <p>效果画在页面上的一层画布里，会越过卡片。系统若开启「减少动态效果」，本馆研究的弹簧和循环会停住，操作还在。<a href="https://github.com/finktheartist/sakuga-vfx">sakuga-vfx</a> · <a href="https://github.com/finktheartist/aura-clash-ui">aura-clash-ui</a> · <a href="https://github.com/finktheartist/rubber-hose-ui">rubber-hose-ui</a> · <a href="https://github.com/finktheartist/soap-film-ui">soap-film-ui</a> · <a href="https://github.com/xintu1314/screenbench">screenbench</a></p>
   </footer>
 </div>
 <noscript><p class="noscript">动势馆需要脚本。展品是现场，不是静态图片。</p></noscript>
@@ -1242,6 +1382,8 @@
 <script defer src="vendor/soap-film-ui/notifications.js"></script>
 <script defer src="vendor/soap-film-ui/tags.js"></script>
 <script defer src="vendor/soap-film-ui/dial.js"></script>
+<script defer src="vendor/screenbench/motions.js"></script>
+<script defer src="vendor/screenbench/bench-element.js"></script>
     <script type="module" src="vendor/aura-clash-ui/aura-clash.js"></script>
 <script defer src="js/runtime.js"></script>
 <script defer src="js/exhibits.js"></script>

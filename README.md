@@ -4,11 +4,11 @@
 
 馆藏有三扇门，默认落在套装，不再用一排横滑的筛选，也不把沿革放在首页最前面。
 
-- **套装**是主入口。一套是一种完整的视觉与交互语言。首页是套装卡片，不是把全部展品铺成一格。点进一套（地址形如 `#kit/aura`），上面是名字、作者、许可和短说明，下面是这一套的全部构件，仍可一起动手。返回回到套装列表。现在有六套：Aura Clash UI（`data-ac`，12 件）、Sakuga VFX（`data-sk`，11 件）、Rubber Hose UI（`data-hose`，11 件）、Soap Film UI（`data-soap`，8 件）、本馆控件（本馆可取用的控件）、本馆研究（薄膜、墨迹、展柜光、珠串、近与远、丝线、挂幅，以及其余不属于控件套装的本馆现场）。
+- **套装**是主入口。一套是一种完整的视觉与交互语言。首页是套装卡片，不是把全部展品铺成一格。点进一套（地址形如 `#kit/aura`），上面是名字、作者、许可和短说明，下面是这一套的全部构件，仍可一起动手。返回回到套装列表。现在有七套：Aura Clash UI（`data-ac`，12 件）、Sakuga VFX（`data-sk`，11 件）、Rubber Hose UI（`data-hose`，11 件）、Soap Film UI（`data-soap`，8 件）、ScreenBench 微动效（`data-bench`，8 件）、本馆控件（本馆可取用的控件）、本馆研究（薄膜、墨迹、展柜光、珠串、近与远、丝线、挂幅，以及其余不属于控件套装的本馆现场）。
 - **品类**跨套装浏览。组件和动效分开；一件若两边都是，两边都会出现。排版、光标、布局、光影与材质、转场、微交互列在「其他品类」里，这一列还会加，不做成一条横滑的芯片。点开一类，卡片上写着它属于哪一套。
-- **更新**是馆藏沿革：开馆、挂幅、可取用、Aura Clash、Rubber Hose。每张卡片仍有入馆日期，「最新」或「新」的标记还在。回来再看时，沿革写出自上次来访后新入馆的件数。来访记录在 localStorage 键 `dongshi-seen-update`。点沿革里的某一批，只留下那一次入馆的展品。
+- **更新**是馆藏沿革：开馆、挂幅、可取用、Aura Clash、Rubber Hose、Soap Film、ScreenBench。每张卡片仍有入馆日期，「最新」或「新」的标记还在。回来再看时，沿革写出自上次来访后新入馆的件数。来访记录在 localStorage 键 `dongshi-seen-update`。点沿革里的某一批，只留下那一次入馆的展品。
 
-这不是 Sakuga、Aura Clash、Rubber Hose、Soap Film、X 或 Vercel 的官方站点。Sakuga VFX、Aura Clash UI、Rubber Hose UI 与 Soap Film UI 的控件作为受邀套装，按 MIT 许可原样陈列。
+这不是 Sakuga、Aura Clash、Rubber Hose、Soap Film、ScreenBench、X 或 Vercel 的官方站点。Sakuga VFX、Aura Clash UI、Rubber Hose UI、Soap Film UI 与 ScreenBench 微动效作为受邀套装，按 MIT 许可原样陈列。
 
 ## 本地打开
 
@@ -24,7 +24,7 @@ python3 -m http.server 8742
 
 ## 展品
 
-现有 63 件。编号按入馆顺序，不因后来的更新改号。套装上，薄膜、墨迹、展柜光、珠串、近与远、丝线、挂幅归「本馆研究」；迎上来、逐字、下一室、换位、液态、追随、按住确认、焦点环、速度，以及下面的分段到日夜，归「本馆控件」。
+现有 71 件。编号按入馆顺序，不因后来的更新改号。套装上，薄膜、墨迹、展柜光、珠串、近与远、丝线、挂幅归「本馆研究」；迎上来、逐字、下一室、换位、液态、追随、按住确认、焦点环、速度，以及下面的分段到日夜，归「本馆控件」。
 
 ### 本馆研究
 
@@ -106,7 +106,6 @@ python3 -m http.server 8742
 | 44 | 劈抄 | aura-copy | copy/copy.js |
 
 
-
 ### 受邀展出 · Rubber Hose UI
 
 作者 Justin Finkelman（[@crtvTeknologist](https://x.com/crtvTeknologist)）。  
@@ -132,7 +131,6 @@ python3 -m http.server 8742
 | 55 | 一啼 | `hose-tooltip` | `tooltip.js` |
 
 
-
 ### 受邀展出 · Soap Film UI
 
 作者 Justin Finkelman（[@crtvTeknologist](https://x.com/crtvTeknologist)）。  
@@ -155,6 +153,25 @@ python3 -m http.server 8742
 | 63 | 旋涡 | `soap-dial` | `dial.js` |
 
 评分星标的无障碍名称由本馆在组件外部改成中文（「一颗」到「五颗」），没有改 Sakuga 的源文件。WebGL 不可用时，薄膜会显示一句说明。
+
+### 受邀展出 · ScreenBench 微动效
+
+作者朝朝（[@DZhao63405](https://x.com/DZhao63405)）。  
+仓库：[github.com/xintu1314/screenbench](https://github.com/xintu1314/screenbench)  
+现场：[screenbench.dev/studio](https://screenbench.dev/studio/)  
+本馆使用的提交：`c1644c1a0f1a38f06dbdef36331a1d59a793f87b`  
+许可：MIT。版权与许可全文在 `vendor/screenbench/LICENSE`，来源说明在 `vendor/screenbench/SOURCE.txt`。八件免费运动载荷未改写。只收录开源的八件微动效，没有收入 Pro 动效或多屏风格库。入馆于 2026-12-01 下午。
+
+| 编号 | 展品 | 元素 | 源 ident |
+| --- | --- | --- | --- |
+| 64 | 流光 | `bench-motion` | ai-thought-pill |
+| 65 | 灵岛 | `bench-motion` | dynamic-island-morph |
+| 66 | 磁栏 | `bench-motion` | magnetic-dock |
+| 67 | 追点 | `bench-motion` | six-dot-orbit |
+| 68 | 抄成 | `bench-motion` | copy-button |
+| 69 | 入袋 | `bench-motion` | cart-badge |
+| 70 | 揭字 | `bench-motion` | text-reveal |
+| 71 | 息光 | `bench-motion` | breath-orb |
 
 ## 字体许可
 

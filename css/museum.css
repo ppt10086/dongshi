@@ -424,6 +424,33 @@ soap-fab, soap-notifications, soap-tags, soap-dial {
 .card[data-soap="dial"] .stage,
 .card[data-soap="tags"] .stage { min-height: 340px; }
 
+.kit-bench {
+  background:
+    radial-gradient(100% 80% at 100% 0%, rgba(210, 220, 230, 0.22), transparent 55%),
+    radial-gradient(80% 70% at 0% 100%, rgba(90, 120, 160, 0.2), transparent 58%),
+    rgba(243, 238, 230, 0.04);
+}
+
+.stage.bench {
+  background: #0c0c0e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  padding: 18px 16px;
+  color: #f4f4f5;
+}
+bench-motion {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 140px;
+}
+.card[data-bench] .stage { min-height: 260px; }
+.card[data-bench="magnetic-dock"] .stage { min-height: 280px; }
+.card[data-bench="dynamic-island-morph"] .stage { min-height: 280px; }
+.card[data-bench="breath-orb"] .stage,
+.card[data-bench="six-dot-orbit"] .stage { min-height: 260px; }
+
+
 
 .said {
   min-height: 1.35em;
@@ -1314,7 +1341,8 @@ soap-fab, soap-notifications, soap-tags, soap-dial {
 .kit-sakuga,
 .kit-hose,
 .kit-study,
-.kit-soap {
+.kit-soap,
+.kit-bench {
   background:
     radial-gradient(100% 80% at 0% 100%, rgba(141, 112, 68, 0.22), transparent 58%),
     rgba(243, 238, 230, 0.035);

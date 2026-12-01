@@ -18,6 +18,7 @@
     sakuga: "Sakuga VFX",
     hose: "Rubber Hose UI",
     soap: "Soap Film UI",
+    bench: "ScreenBench 微动效",
     "house-ui": "本馆控件",
     "house-study": "本馆研究",
   };
@@ -72,6 +73,19 @@
         ["原馆现场", "https://soap-film-ui.vercel.app"],
         ["@crtvTeknologist", "https://x.com/crtvTeknologist"],
         ["许可全文", "vendor/soap-film-ui/LICENSE"],
+      ],
+    },
+    bench: {
+      kicker: "受邀套装 · 八件",
+      name: "ScreenBench 微动效",
+      by: "朝朝 · MIT",
+      lead: "八件开源的物理弹簧微动效。流光绕着胶囊走，灵动岛会过冲变形，底栏按高斯曲线抬升邻近的图标；复制按钮和购物车角标可以直接放进项目。版权与许可全文在 vendor/screenbench/LICENSE。",
+      note: "本馆按 MIT 许可原样陈列，效果没有改写。只收录了作者公开的八件免费微动效，没有收入 Pro 动效或多屏风格库。这不是 ScreenBench 的官方站点。",
+      links: [
+        ["GitHub 源码", "https://github.com/xintu1314/screenbench"],
+        ["原馆现场", "https://screenbench.dev/studio/"],
+        ["@DZhao63405", "https://x.com/DZhao63405"],
+        ["许可全文", "vendor/screenbench/LICENSE"],
       ],
     },
     "house-ui": {
@@ -169,6 +183,13 @@
       when: "12月1日午前",
       title: "Soap Film 入馆",
       lead: "新入八件受邀控件：拉膜、吹泡、揭膜、倒进、分出、一抹、合泡、旋涡。",
+    },
+    {
+      id: "bench",
+      at: "2026-12-01",
+      when: "12月1日下午",
+      title: "ScreenBench 入馆",
+      lead: "新入八件受邀微动效：流光、灵岛、磁栏、追点、抄成、入袋、揭字、息光。",
     },
   ];
   const LATEST = UPDATES[UPDATES.length - 1].id;
