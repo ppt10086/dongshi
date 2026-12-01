@@ -1,0 +1,33 @@
+ScreenBench (free micro-motions)
+Author: 朝朝 (@DZhao63405)
+Copyright (c) 2026 ScreenBench (https://screenbench.dev)
+License: MIT. The full license is the LICENSE file in this directory.
+It must stay with these files.
+
+Source repository: https://github.com/xintu1314/screenbench
+Commit: c1644c1a0f1a38f06dbdef36331a1d59a793f87b
+Package version: 0.2.5
+Live studio: https://screenbench.dev/studio/
+Announcement: https://x.com/DZhao63405/status/2127626934771458186
+
+Only the eight free motion payloads from src/motions.js were vendored:
+
+  ai-thought-pill  dynamic-island-morph  magnetic-dock  six-dot-orbit
+  copy-button  cart-badge  text-reveal  breath-orb
+
+motions.js in this directory is those eight objects, copied verbatim, wrapped
+in a small browser assignment so the museum can load them. The Node.js
+Pro-unlock loader from the upstream file was not copied: it reads commercial
+Pro motions from the local machine, and this museum does not include Pro
+motions or the multi-screen style systems.
+
+bench-element.js is museum scaffolding. It mounts each original HTML, CSS,
+and JS payload in a shadow-DOM custom element and does not rewrite the effects.
+
+The author's workbench chrome, MCP server, 24 free style systems, and
+28 commercial Pro motions were not copied.
+
+File checksums (sha256):
+  motions.js  12212  dcc12453e8a24121e3ca0c70737257b9f3493fe396df2fc8a45246a287b48f74
+  bench-element.js  1896  2b2b3908dcca667f593db22f1e1b6cce9b4900db57533b0d4a5198d1d1da42f8
+  LICENSE  1094  e22a1124096905b1071e6a32f7008b5ae68e9245dc3aaceef93b11eaedf216a7
