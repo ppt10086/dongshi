@@ -16,7 +16,7 @@
     <p class="ghost" aria-hidden="true">势</p>
     <div class="mast-top">
       <p class="eyebrow"><span>Dongshi</span><i></i><span>可玩的设计博物馆</span></p>
-      <p class="countline"><span id="count-label">套装</span> <b id="showing">4</b></p>
+      <p class="countline"><span id="count-label">套装</span> <b id="showing">5</b></p>
     </div>
     <div class="mast-main">
       <div class="titleblock">
@@ -74,8 +74,17 @@
           <p class="kit-foot"><b data-kit-count="sakuga">11</b> 件构件<span>进入这一套</span></p>
           <p class="kit-disclaimer">不是 Sakuga、X 或 Vercel 的官方站点</p>
         </a>
-        <a class="kit kit-house" href="#kit/house-ui">
+        <a class="kit kit-hose" href="#kit/hose">
           <span class="kit-idx" aria-hidden="true">03</span>
+          <p class="eyebrow"><span>受邀</span><i></i><span>MIT</span></p>
+          <h3>Rubber Hose UI</h3>
+          <p class="kit-by">Justin Finkelman</p>
+          <p class="kit-lead">十一件同一套语言：每个控件都是一个橡皮管卡通角色。按钮会被拍扁，滑杆是一把长号，通知是一台吐司机。</p>
+          <p class="kit-foot"><b data-kit-count="hose">11</b> 件构件<span>进入这一套</span></p>
+          <p class="kit-disclaimer">不是 Rubber Hose、X 或 Vercel 的官方站点</p>
+        </a>
+        <a class="kit kit-house" href="#kit/house-ui">
+          <span class="kit-idx" aria-hidden="true">04</span>
           <p class="eyebrow"><span>本馆</span><i></i><span>可取用</span></p>
           <h3>本馆控件</h3>
           <p class="kit-by">动势馆</p>
@@ -83,7 +92,7 @@
           <p class="kit-foot"><b data-kit-count="house-ui">14</b> 件构件<span>进入这一套</span></p>
         </a>
         <a class="kit kit-study" href="#kit/house-study">
-          <span class="kit-idx" aria-hidden="true">04</span>
+          <span class="kit-idx" aria-hidden="true">05</span>
           <p class="eyebrow"><span>本馆</span><i></i><span>研究</span></p>
           <h3>本馆研究</h3>
           <p class="kit-by">动势馆</p>
@@ -104,7 +113,7 @@
           <p class="eyebrow"><span>01</span><i></i><span>拿去用</span></p>
           <h3>组件</h3>
           <p>按钮、开关、滑杆、输入、标签、勾选、分段、计数、抄下、送出、日夜。能放进项目里的控件。</p>
-          <p class="kind-n"><b data-kind-count="control">37</b> 件</p>
+          <p class="kind-n"><b data-kind-count="control">48</b> 件</p>
         </a>
         <a class="kind-hero" href="#kind/motion" data-kind="motion">
           <p class="eyebrow"><span>02</span><i></i><span>运动本身</span></p>
@@ -858,6 +867,182 @@
         <p class="use">用在复制链接或命令，抄下时有一记切开。</p>
         <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/aura-clash-ui/blob/5097316240b75a64fe9958ef4700c2f141d59bc3/copy/copy.js" target="_blank" rel="noopener">copy/copy.js</a><a href="https://aura-clash-ui.vercel.app/gallery/" target="_blank" rel="noopener">原馆</a></p>
       </article>
+      <aside class="banner" data-cats="button micro layout motion" data-usable="1" data-added="2026-12-01" data-update="hose">
+        <p class="eyebrow"><span>受邀展出</span><i></i><span>不是本馆的产品</span></p>
+        <h2>Rubber Hose UI</h2>
+        <p>Justin Finkelman 写的十一个控件。每个控件都是一个橡皮管卡通角色：按钮会被拍扁，滑杆是一把长号，通知是一台吐司机。下面仍是真正能用的控件。本馆按 MIT 许可原样陈列，效果没有改写。角色为浅色纸面而画，所以展台是米色的。版权与许可全文在 vendor/rubber-hose-ui/LICENSE。</p>
+        <p class="links">
+          <a href="https://github.com/finktheartist/rubber-hose-ui" target="_blank" rel="noopener">GitHub 源码</a>
+          <a href="https://rubber-hose-ui.vercel.app" target="_blank" rel="noopener">原馆现场</a>
+          <a href="https://x.com/crtvTeknologist" target="_blank" rel="noopener">@crtvTeknologist</a>
+        </p>
+      </aside>
+
+      <article class="card" id="ex-hose-button" data-kit="hose" data-kind="control" data-cats="button" data-hose="button" data-added="2026-12-01" data-update="hose" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">45</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>一拍</h2>
+          <p class="how">点他一下。拳头会把他拍扁，再弹回来。</p>
+        </header>
+        <div class="stage hose">
+          <hose-button>确认</hose-button>
+        </div>
+        <p class="said" aria-live="polite">还没按下。</p>
+        <div class="acts"></div>
+        <p class="use">用在确认一类的按钮，按下是一场短打。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/rubber-hose-ui/blob/e1f52997ceb4752449deb145b35fa62d5cdd4caa/button/button.js" target="_blank" rel="noopener">button.js</a><a href="https://rubber-hose-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-hose-toggle" data-kit="hose" data-kind="control" data-cats="button" data-hose="toggle" data-added="2026-12-01" data-update="hose" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">46</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>点亮</h2>
+          <p class="how">拨过去，再拨回来。灯泡会拉长，然后点亮。</p>
+        </header>
+        <div class="stage hose">
+          <hose-toggle label="灯"></hose-toggle>
+        </div>
+        <p class="said" aria-live="polite">还没拨。</p>
+        <div class="acts"></div>
+        <p class="use">用在设置里的开关，开和关都看得到拉伸。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/rubber-hose-ui/blob/e1f52997ceb4752449deb145b35fa62d5cdd4caa/toggle/toggle.js" target="_blank" rel="noopener">toggle.js</a><a href="https://rubber-hose-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-hose-slider" data-kit="hose" data-kind="control micro" data-cats="micro" data-hose="slider" data-added="2026-12-01" data-update="hose" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">47</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>长号</h2>
+          <p class="how">拉他的滑管。拉得快，会吹出一声。</p>
+        </header>
+        <div class="stage hose">
+          <hose-slider value="35" label="音量"></hose-slider>
+        </div>
+        <p class="said" aria-live="polite">停在 35。</p>
+        <div class="acts"></div>
+        <p class="use">用在音量、进度一类的滑杆。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/rubber-hose-ui/blob/e1f52997ceb4752449deb145b35fa62d5cdd4caa/slider/slider.js" target="_blank" rel="noopener">slider.js</a><a href="https://rubber-hose-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-hose-checkbox" data-kit="hose" data-kind="control" data-cats="button" data-hose="checkbox" data-added="2026-12-01" data-update="hose" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">48</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>自勾</h2>
+          <p class="how">勾上他。他自己挥手打勾。</p>
+        </header>
+        <div class="stage hose">
+          <hose-checkbox>记住我</hose-checkbox>
+        </div>
+        <p class="said" aria-live="polite">还没勾。</p>
+        <div class="acts"></div>
+        <p class="use">用在表单里的勾选。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/rubber-hose-ui/blob/e1f52997ceb4752449deb145b35fa62d5cdd4caa/checkbox/checkbox.js" target="_blank" rel="noopener">checkbox.js</a><a href="https://rubber-hose-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-hose-radio" data-kit="hose" data-kind="control" data-cats="button" data-hose="radio" data-added="2026-12-01" data-update="hose" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">49</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>醒来</h2>
+          <p class="how">点一张睡着的脸。被选中的会弹醒，先前那个会睡着。</p>
+        </header>
+        <div class="stage hose">
+          <hose-radio label="选一项"><option value="a" selected>上午</option><option value="b">下午</option></hose-radio>
+        </div>
+        <p class="said" aria-live="polite">现在是上午。</p>
+        <div class="acts"></div>
+        <p class="use">用在一组里只能选一个的选项。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/rubber-hose-ui/blob/e1f52997ceb4752449deb145b35fa62d5cdd4caa/radio/radio.js" target="_blank" rel="noopener">radio.js</a><a href="https://rubber-hose-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-hose-input" data-kit="hose" data-kind="control micro" data-cats="micro" data-hose="input" data-added="2026-12-01" data-update="hose" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">50</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>蘸墨</h2>
+          <p class="how">写下几个字。钢笔跟着光标跳，并甩掉墨。</p>
+        </header>
+        <div class="stage hose">
+          <hose-input label="字" placeholder="写点什么…" maxlength="40"></hose-input>
+        </div>
+        <p class="said" aria-live="polite">纸面还空着。</p>
+        <div class="acts"></div>
+        <p class="use">用在短输入，每次落字都有反应。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/rubber-hose-ui/blob/e1f52997ceb4752449deb145b35fa62d5cdd4caa/input/input.js" target="_blank" rel="noopener">input.js</a><a href="https://rubber-hose-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-hose-tabs" data-kit="hose" data-kind="control layout" data-cats="layout" data-hose="tabs" data-added="2026-12-01" data-update="hose" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">51</span><span class="cats"><span class="cat">布局</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>站起来</h2>
+          <p class="how">换一个标签。选中的会站起来踢腿。</p>
+        </header>
+        <div class="stage hose">
+          <hose-tabs label="分段"><option>序厅</option><option>正厅</option><option>库房</option></hose-tabs>
+        </div>
+        <p class="said" aria-live="polite">停在序厅。</p>
+        <div class="acts"></div>
+        <p class="use">用在两到四段之间的切换。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/rubber-hose-ui/blob/e1f52997ceb4752449deb145b35fa62d5cdd4caa/tabs/tabs.js" target="_blank" rel="noopener">tabs.js</a><a href="https://rubber-hose-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card wide" id="ex-hose-progress" data-kit="hose" data-kind="control motion" data-cats="motion" data-hose="progress" data-added="2026-12-01" data-update="hose" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">52</span><span class="cats"><span class="cat">动效</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>升温</h2>
+          <p class="how">看他涨红。到头了，可再走一遍。</p>
+        </header>
+        <div class="stage hose">
+          <hose-progress label="装载"></hose-progress>
+        </div>
+        <p class="said" aria-live="polite">正在涨。</p>
+        <div class="acts"><button type="button" data-act="replay">再走一遍</button></div>
+        <p class="use">用在装载或上传的进度。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/rubber-hose-ui/blob/e1f52997ceb4752449deb145b35fa62d5cdd4caa/progress/progress.js" target="_blank" rel="noopener">progress.js</a><a href="https://rubber-hose-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-hose-rating" data-kit="hose" data-kind="control micro" data-cats="micro" data-hose="rating" data-added="2026-12-01" data-update="hose" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">53</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>合唱</h2>
+          <p class="how">点到第几颗。亮着的会踢腿。</p>
+        </header>
+        <div class="stage hose">
+          <hose-rating value="3" label="评分"></hose-rating>
+        </div>
+        <p class="said" aria-live="polite">三颗。</p>
+        <div class="acts"></div>
+        <p class="use">用在五星评分。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/rubber-hose-ui/blob/e1f52997ceb4752449deb145b35fa62d5cdd4caa/rating/rating.js" target="_blank" rel="noopener">rating.js</a><a href="https://rubber-hose-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-hose-toast" data-kit="hose" data-kind="control" data-cats="button" data-hose="toast" data-added="2026-12-01" data-update="hose" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">54</span><span class="cats"><span class="cat">按钮与反馈</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>叮一声</h2>
+          <p class="how">唤出一条通知。面包会带着字跳出来。</p>
+        </header>
+        <div class="stage hose">
+          <hose-toast stay></hose-toast>
+        </div>
+        <p class="said" aria-live="polite">还没唤出。</p>
+        <div class="acts"><button type="button" data-act="arrive">唤出通知</button></div>
+        <p class="use">用在短通知，出现本身是一场动作。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/rubber-hose-ui/blob/e1f52997ceb4752449deb145b35fa62d5cdd4caa/toast/toast.js" target="_blank" rel="noopener">toast.js</a><a href="https://rubber-hose-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
+      <article class="card" id="ex-hose-tooltip" data-kit="hose" data-kind="control micro" data-cats="micro" data-hose="tooltip" data-added="2026-12-01" data-update="hose" data-usable="1">
+        <header class="card-head">
+          <p class="kicker"><span class="no">55</span><span class="cats"><span class="cat">微交互</span></span><time class="when" datetime="2026-12-01">12月1日入馆</time></p>
+          <h2>一啼</h2>
+          <p class="how">指向问号，或点一下。鸟会衔着提示出来。</p>
+        </header>
+        <div class="stage hose">
+          <hose-tooltip text="从问号后面飞出来。"></hose-tooltip>
+        </div>
+        <p class="said" aria-live="polite">还没打开。</p>
+        <div class="acts"></div>
+        <p class="use">用在需要一句短说明的问号。</p>
+        <p class="credit"><span>Justin Finkelman</span><span>MIT</span><a href="https://github.com/finktheartist/rubber-hose-ui/blob/e1f52997ceb4752449deb145b35fa62d5cdd4caa/tooltip/tooltip.js" target="_blank" rel="noopener">tooltip.js</a><a href="https://rubber-hose-ui.vercel.app" target="_blank" rel="noopener">原馆</a></p>
+      </article>
+
     </div>
     <p class="empty" id="empty" hidden>这一室暂时没有展品。</p>
     </main>
@@ -865,8 +1050,8 @@
 
   <footer class="colophon">
     <p>动势馆。入口是 <code>index.html</code>，默认从套装进入；品类把组件和动效分开，更新是馆藏沿革。在站点根目录运行 <code>python3 -m http.server</code>，用浏览器打开它。</p>
-    <p>本馆研究的现场写在 <code>js/exhibits.js</code> 与 <code>js/usable.js</code>。Sakuga VFX 十一件、Aura Clash UI 十二件，作者都是 Justin Finkelman，MIT 许可，文件原样放在 <code>vendor/sakuga-vfx/</code> 与 <code>vendor/aura-clash-ui/</code>，版权声明在各自目录的 LICENSE。这不是 Sakuga、Aura Clash、X 或 Vercel 的官方站点。</p>
-    <p>效果画在页面上的一层画布里，会越过卡片。系统若开启「减少动态效果」，本馆研究的弹簧和循环会停住，操作还在。<a href="https://github.com/finktheartist/sakuga-vfx">sakuga-vfx</a> · <a href="https://github.com/finktheartist/aura-clash-ui">aura-clash-ui</a></p>
+    <p>本馆研究的现场写在 <code>js/exhibits.js</code> 与 <code>js/usable.js</code>。Sakuga VFX 十一件、Aura Clash UI 十二件、Rubber Hose UI 十一件，作者都是 Justin Finkelman，MIT 许可，文件原样放在 <code>vendor/sakuga-vfx/</code>、<code>vendor/aura-clash-ui/</code> 与 <code>vendor/rubber-hose-ui/</code>，版权声明在各自目录的 LICENSE。这不是 Sakuga、Aura Clash、Rubber Hose、X 或 Vercel 的官方站点。</p>
+    <p>效果画在页面上的一层画布里，会越过卡片。系统若开启「减少动态效果」，本馆研究的弹簧和循环会停住，操作还在。<a href="https://github.com/finktheartist/sakuga-vfx">sakuga-vfx</a> · <a href="https://github.com/finktheartist/aura-clash-ui">aura-clash-ui</a> · <a href="https://github.com/finktheartist/rubber-hose-ui">rubber-hose-ui</a></p>
   </footer>
 </div>
 <noscript><p class="noscript">动势馆需要脚本。展品是现场，不是静态图片。</p></noscript>
@@ -881,6 +1066,17 @@
 <script defer src="vendor/sakuga-vfx/rating.js"></script>
 <script defer src="vendor/sakuga-vfx/toast.js"></script>
 <script defer src="vendor/sakuga-vfx/tooltip.js"></script>
+<script defer src="vendor/rubber-hose-ui/button.js"></script>
+<script defer src="vendor/rubber-hose-ui/toggle.js"></script>
+<script defer src="vendor/rubber-hose-ui/slider.js"></script>
+<script defer src="vendor/rubber-hose-ui/checkbox.js"></script>
+<script defer src="vendor/rubber-hose-ui/radio.js"></script>
+<script defer src="vendor/rubber-hose-ui/input.js"></script>
+<script defer src="vendor/rubber-hose-ui/tabs.js"></script>
+<script defer src="vendor/rubber-hose-ui/progress.js"></script>
+<script defer src="vendor/rubber-hose-ui/rating.js"></script>
+<script defer src="vendor/rubber-hose-ui/toast.js"></script>
+<script defer src="vendor/rubber-hose-ui/tooltip.js"></script>
     <script type="module" src="vendor/aura-clash-ui/aura-clash.js"></script>
 <script defer src="js/runtime.js"></script>
 <script defer src="js/exhibits.js"></script>

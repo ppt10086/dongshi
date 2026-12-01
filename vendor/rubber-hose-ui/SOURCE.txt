@@ -1,0 +1,24 @@
+Rubber Hose UI
+Author: Justin Finkelman
+Copyright (c) 2026 Justin Finkelman
+License: MIT. The full license is the LICENSE file in this directory.
+It must stay with these files.
+
+Source repository: https://github.com/finktheartist/rubber-hose-ui
+Commit: e1f52997ceb4752449deb145b35fa62d5cdd4caa
+Live gallery: https://rubber-hose-ui.vercel.app
+
+The JavaScript files in this directory are unmodified copies of the
+component files from that commit:
+
+  button.js  checkbox.js  input.js  progress.js  radio.js  rating.js
+  slider.js  tabs.js  toast.js  toggle.js  tooltip.js
+
+Each file is a custom element with no dependencies. The first one loaded
+sets window.RubberHose; the rest reuse it, so the page shares one clock.
+Do not rewrite the effects.
+
+These controls are drawn for a light page. The museum shows them on a
+cream stage so the ink outlines stay visible. The gallery film (paper
+grain, flicker) was not copied; it belongs to the author's gallery page,
+not to the controls.

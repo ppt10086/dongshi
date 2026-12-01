@@ -4,11 +4,11 @@
 
 馆藏有三扇门，默认落在套装，不再用一排横滑的筛选，也不把沿革放在首页最前面。
 
-- **套装**是主入口。一套是一种完整的视觉与交互语言。首页是套装卡片，不是把全部展品铺成一格。点进一套（地址形如 `#kit/aura`），上面是名字、作者、许可和短说明，下面是这一套的全部构件，仍可一起动手。返回回到套装列表。现在有四套：Aura Clash UI（`data-ac`，12 件）、Sakuga VFX（`data-sk`，11 件）、本馆控件（本馆可取用的控件）、本馆研究（薄膜、墨迹、展柜光、珠串、近与远、丝线、挂幅，以及其余不属于控件套装的本馆现场）。
+- **套装**是主入口。一套是一种完整的视觉与交互语言。首页是套装卡片，不是把全部展品铺成一格。点进一套（地址形如 `#kit/aura`），上面是名字、作者、许可和短说明，下面是这一套的全部构件，仍可一起动手。返回回到套装列表。现在有五套：Aura Clash UI（`data-ac`，12 件）、Sakuga VFX（`data-sk`，11 件）、Rubber Hose UI（`data-hose`，11 件）、本馆控件（本馆可取用的控件）、本馆研究（薄膜、墨迹、展柜光、珠串、近与远、丝线、挂幅，以及其余不属于控件套装的本馆现场）。
 - **品类**跨套装浏览。组件和动效分开；一件若两边都是，两边都会出现。排版、光标、布局、光影与材质、转场、微交互列在「其他品类」里，这一列还会加，不做成一条横滑的芯片。点开一类，卡片上写着它属于哪一套。
-- **更新**是馆藏沿革：开馆、挂幅、可取用、Aura Clash。每张卡片仍有入馆日期，「最新」或「新」的标记还在。回来再看时，沿革写出自上次来访后新入馆的件数。来访记录在 localStorage 键 `dongshi-seen-update`。点沿革里的某一批，只留下那一次入馆的展品。
+- **更新**是馆藏沿革：开馆、挂幅、可取用、Aura Clash、Rubber Hose。每张卡片仍有入馆日期，「最新」或「新」的标记还在。回来再看时，沿革写出自上次来访后新入馆的件数。来访记录在 localStorage 键 `dongshi-seen-update`。点沿革里的某一批，只留下那一次入馆的展品。
 
-这不是 Sakuga、Aura Clash、X 或 Vercel 的官方站点。Sakuga VFX 与 Aura Clash UI 的控件作为受邀套装，按 MIT 许可原样陈列。
+这不是 Sakuga、Aura Clash、Rubber Hose、X 或 Vercel 的官方站点。Sakuga VFX、Aura Clash UI 与 Rubber Hose UI 的控件作为受邀套装，按 MIT 许可原样陈列。
 
 ## 本地打开
 
@@ -24,7 +24,7 @@ python3 -m http.server 8742
 
 ## 展品
 
-现有 44 件。编号按入馆顺序，不因后来的更新改号。套装上，薄膜、墨迹、展柜光、珠串、近与远、丝线、挂幅归「本馆研究」；迎上来、逐字、下一室、换位、液态、追随、按住确认、焦点环、速度，以及下面的分段到日夜，归「本馆控件」。
+现有 55 件。编号按入馆顺序，不因后来的更新改号。套装上，薄膜、墨迹、展柜光、珠串、近与远、丝线、挂幅归「本馆研究」；迎上来、逐字、下一室、换位、液态、追随、按住确认、焦点环、速度，以及下面的分段到日夜，归「本馆控件」。
 
 ### 本馆研究
 
@@ -105,6 +105,31 @@ python3 -m http.server 8742
 | 43 | 锻入 | aura-dropzone | dropzone/dropzone.js |
 | 44 | 劈抄 | aura-copy | copy/copy.js |
 
+
+
+### 受邀展出 · Rubber Hose UI
+
+作者 Justin Finkelman（[@crtvTeknologist](https://x.com/crtvTeknologist)）。  
+仓库：[github.com/finktheartist/rubber-hose-ui](https://github.com/finktheartist/rubber-hose-ui)  
+现场：[rubber-hose-ui.vercel.app](https://rubber-hose-ui.vercel.app)  
+本馆使用的提交：`e1f52997ceb4752449deb145b35fa62d5cdd4caa`  
+许可：MIT。版权与许可全文在 `vendor/rubber-hose-ui/LICENSE`，来源说明在 `vendor/rubber-hose-ui/SOURCE.txt`。组件文件未改。入馆于 2026-12-01 上午，编号 45–55。
+
+角色为浅色纸面而画，深色底上墨线会看不见，所以本馆把它们放在米色展台上，没有改组件本身。作者原馆的胶片闪烁属于原页面，没有一并收入。
+
+| 编号 | 展品 | 元素 | 文件 |
+| --- | --- | --- | --- |
+| 45 | 一拍 | `hose-button` | `button.js` |
+| 46 | 点亮 | `hose-toggle` | `toggle.js` |
+| 47 | 长号 | `hose-slider` | `slider.js` |
+| 48 | 自勾 | `hose-checkbox` | `checkbox.js` |
+| 49 | 醒来 | `hose-radio` | `radio.js` |
+| 50 | 蘸墨 | `hose-input` | `input.js` |
+| 51 | 站起来 | `hose-tabs` | `tabs.js` |
+| 52 | 升温 | `hose-progress` | `progress.js` |
+| 53 | 合唱 | `hose-rating` | `rating.js` |
+| 54 | 叮一声 | `hose-toast` | `toast.js` |
+| 55 | 一啼 | `hose-tooltip` | `tooltip.js` |
 
 评分星标的无障碍名称由本馆在组件外部改成中文（「一颗」到「五颗」），没有改 Sakuga 的源文件。WebGL 不可用时，薄膜会显示一句说明。
 
