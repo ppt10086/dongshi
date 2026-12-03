@@ -1,0 +1,41 @@
+UI Moments (selected original controls)
+Author: 观默 (Guanmo) / guanmo-ai
+Copyright (c) 2026 guanmo-ai
+License: MIT. The full license is the LICENSE file in this directory.
+It must stay with these files.
+
+Geist font (fonts/Geist-latin-wght.woff2) is by Vercel, licensed under
+the SIL Open Font License 1.1. The full OFL text is fonts/OFL-Geist.txt.
+See also https://github.com/vercel/geist-font
+
+Source repository: https://github.com/guanmo-ai/ui-moments
+Commit: a82d4693aa965034e676f0abf3bd4fcbdac8243c
+Live gallery: https://guanmo-ai.github.io/ui-moments/
+Author: https://x.com/guanmo_ai
+Surfaced by: https://x.com/dievokke/status/2128260566108065828
+
+Only nine of the author's original controls were vendored, as playable
+studies for 动势馆. Fluent UI examples, Meta Astryx examples, original
+loaders, and the remaining originals were not copied.
+
+  magnet-grid     ink-switch     detent-dial
+  tide-progress   jelly-pad      merge-drops
+  hue-orbit       pebble-rating  odometer-stepper
+
+interaction.css is a verbatim copy of gallery/originals/interaction.css.
+interaction.js is gallery/originals/interaction.mjs with export keywords
+removed so it can load as a classic script; the functions were not rewritten.
+payloads.js was generated with the same HTML/CSS/init split as the author's
+tools/build-original-cards.mjs. The HTML, CSS, and init bodies are the
+originals; they were not rewritten.
+
+moments-element.js is museum scaffolding. It mounts each original payload
+in a shadow-DOM custom element and does not rewrite the effects.
+
+File checksums (sha256):
+  LICENSE           1066  107769b1b4c64fa831d4e1d9f602044501b5f8da29a51c2de6a55f2ccdd1f299
+  interaction.css   1061  87f4db71a890b1948f94d8b48b118fc2caedf4977193d18410c76a4f8aa9dd9e
+  interaction.js    5476  ef2e48252ea88d77ff633ada8cb8b136342c25907881b53ed0d99fb185a39ed7
+  payloads.js      77027  d640d2cb68aea56bd046d207f6d6e44a5a9dac8e0fa987a31a6e3a916b185c86
+  fonts/Geist-latin-wght.woff2  29400  19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1
+  fonts/OFL-Geist.txt            4486  71609cbb5c78b5870d712eab73a31d76622635c6ed034ab5cee3b9ecbda8685f

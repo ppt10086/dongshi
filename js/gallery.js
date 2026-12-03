@@ -19,6 +19,7 @@
     hose: "Rubber Hose UI",
     soap: "Soap Film UI",
     bench: "ScreenBench 微动效",
+    moments: "UI Moments",
     "house-ui": "本馆控件",
     "house-study": "本馆研究",
   };
@@ -86,6 +87,19 @@
         ["原馆现场", "https://screenbench.dev/studio/"],
         ["@DZhao63405", "https://x.com/DZhao63405"],
         ["许可全文", "vendor/screenbench/LICENSE"],
+      ],
+    },
+    moments: {
+      kicker: "受邀套装 · 九件",
+      name: "UI Moments",
+      by: "观默 · MIT",
+      lead: "九件原创控件。墨色从滑块铺满轨道，旋钮吸着刻度走，进度是一圈潮汐，评分是五颗石子；液体、刻度和弹簧都还可以直接放进项目。版权与许可全文在 vendor/ui-moments/LICENSE。",
+      note: "本馆按 MIT 许可原样陈列，效果没有改写。只收录了九件作者原创控件，没有收入 Fluent UI、Astryx 或其他示例。这不是 UI Moments 的官方站点。",
+      links: [
+        ["GitHub 源码", "https://github.com/guanmo-ai/ui-moments"],
+        ["原馆现场", "https://guanmo-ai.github.io/ui-moments/"],
+        ["@guanmo_ai", "https://x.com/guanmo_ai"],
+        ["许可全文", "vendor/ui-moments/LICENSE"],
       ],
     },
     "house-ui": {
@@ -190,6 +204,13 @@
       when: "12月1日下午",
       title: "ScreenBench 入馆",
       lead: "新入八件受邀微动效：流光、灵岛、磁栏、追点、抄成、入袋、揭字、息光。",
+    },
+    {
+      id: "moments",
+      at: "2026-12-03",
+      when: "12月3日上午",
+      title: "UI Moments 入馆",
+      lead: "新入九件受邀原创控件：磁阵、墨开、刻度、潮汐、果冻、融滴、色轮、石子、滚轮。",
     },
   ];
   const LATEST = UPDATES[UPDATES.length - 1].id;
